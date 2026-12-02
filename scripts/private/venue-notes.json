@@ -58,7 +58,8 @@
  },
  "Reston Community Center (Hunters Woods)": {
   "previousSummary": "Small room (20 ppl) $14/hr Reston, $42/hr non-Reston; rates Sep 2026-Aug 2027",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://restoncommunitycenter.com/facilities/rentals/rental-policies/"
  },
  "Splatter Paint Room (Manassas Mall)": {
   "previousSummary": "$39.99 per person; party room free for groups of 6+",
@@ -66,7 +67,8 @@
  },
  "Topgolf Loudoun": {
   "previousSummary": "Event packages from $54 per person (13+ players); 2 hours of play",
-  "reason": "Source said \"13+ players\" but guest range is 7–24; conflict not resolved, so the 13+ claim was left out."
+  "reason": "Source said \"13+ players\" but guest range is 7–24; conflict not resolved, so the 13+ claim was left out.",
+  "previousWebsite": "https://topgolf.com/us/loudoun/plan-an-event/company-events/"
  },
  "Walker Nature Center": {
   "previousSummary": "Space rental from $50/hour (member); party program pricing not published",
@@ -90,11 +92,14 @@
  },
  "810 Entertainment Dulles Town Center": {
   "previousSummary": "Opened Nov 2025: 26 lanes, arcade, mini golf, laser tag, axe throwing (12+). Has private party rooms; kids party packages and prices not confirmed.",
-  "reason": "Opened Nov 2025. Kids party packages and prices not confirmed."
+  "reason": "Opened Nov 2025. Kids party packages and prices not confirmed.",
+  "previousWebsite": "https://810bowling.com/810-entertainment-in-sterling-va/"
  },
  "Hogback Mountain Paintball": {
   "previousSummary": "From $43/child (2024 article): 2 hrs, gun rental, mask, 250 paintballs; covered picnic area; outside food and cake allowed.",
-  "reason": "Dropped \"From $43/child\" (2024 article); inclusions came from the same article. Confirm on hogback.net."
+  "reason": "Dropped \"From $43/child\" (2024 article); inclusions came from the same article. Confirm on hogback.net.",
+  "previousWebsite": "http://www.hogback.net/birthdays.php",
+  "part3": "Website removed: no official location page found."
  },
  "iFLY Washington DC (Loudoun)": {
   "previousSummary": "Indoor skydiving tunnel; listed as hosting parties and private events. Party packages, prices and age minimum not confirmed.",
@@ -126,7 +131,8 @@
  },
  "Immersive Gamebox Ballston Quarter": {
   "previousSummary": "Private-room interactive game parties; details not verified; single source.",
-  "reason": "Single source (Macaroni Kid guide); website field to be fixed in Part 3."
+  "reason": "Single source (Macaroni Kid guide); website field to be fixed in Part 3.",
+  "previousWebsite": "https://arlington.macaronikid.com/guides/6977ef65c2765ac68c9af8b7/2026-birthday-party-guide"
  },
  "Hidden Pond Nature Center": {
   "previousSummary": "Nature Birthday $250 (3-hr basement rental + 1-hr hike/animal program, up to 25, weekends); Campfire party $275 (Fridays). Prices from a 2021 flyer, confirm. Park",
@@ -204,7 +210,9 @@
  },
  "Gym America Gymnastics & Dance Center": {
   "previousSummary": "Directory listing says birthday parties are offered; packages and prices not found. Phone is a 540 number from the listing.",
-  "reason": "Directory listing only. Phone is a 540 number from the listing; check in Part 4."
+  "reason": "Directory listing only. Phone is a 540 number from the listing; check in Part 4.",
+  "previousWebsite": "https://mclean.macaronikid.com/directory/6983a7e4a27789580baf238b/gym-america_-gymnastics-and-dance-center",
+  "part3": "Website removed: no official location page found."
  },
  "Ashburn Ice House": {
   "previousSummary": "Rink lists party packages; details and prices not found.",
@@ -234,11 +242,15 @@
  "Art House 7": {
   "previousSummary": "Saturday 1-3 pm parties: painting, wire sculpture, jewelry, polymer clay, needle felting; from $350, goodie bags $8 each (Arlington Magazine, 2023).",
   "reason": "Dropped $350 and $8 goodie bags (Arlington Magazine, 2023). Website field is a magazine article; fix in Part 3.",
-  "previousPrice": 350
+  "previousPrice": 350,
+  "previousWebsite": "https://www.arlingtonmagazine.com/13-birthday-party-spots-kiddos-will-love/",
+  "part3": "Website removed: no official location page found."
  },
  "Fitwize 4 Kids Tumble Gym Ashburn": {
   "previousSummary": "Mini Gym parties ages 1-5, Tumbling Gym parties ages 6-12; extra child $10, extra 30 min $100, 50% non-refundable deposit. Base price not shown.",
-  "reason": "Base price not shown. Website field is an Active.com listing; fix in Part 3."
+  "reason": "Base price not shown. Website field is an Active.com listing; fix in Part 3.",
+  "previousWebsite": "https://www.active.com/ashburn-va/camp/birthday-party-sunday-nov-15-1-30pm-2026",
+  "part3": "Website removed: no official location page found."
  },
  "Douglass Community Center Pavilion": {
   "previousSummary": "Loudoun PRCS large pavilion. Apr-Sep half-day $85 Mon-Fri/$95 Sat-Sun; Oct-Mar $90/$100 all day. Rental only, no food. 12 tables, 2 grills, playground nearby. No",
@@ -284,7 +296,9 @@
  },
  "Junior Playland Ballston": {
   "previousSummary": "Indoor play space in Ballston Quarter with party room; party packages/prices not confirmed.",
-  "reason": "Package prices not confirmed."
+  "reason": "Package prices not confirmed.",
+  "previousWebsite": "https://www.mapquest.com/us/virginia/junior-playland-543374483",
+  "part3": "Website removed: no official location page found."
  },
  "K1 Speed Dulles": {
   "previousSummary": "Junior Mini Grand Prix $65-85/person ($75-95 Fri-Sun), 8 racer minimum; 2 races, food/drink package, medals, arcade card.",
@@ -316,7 +330,9 @@
  },
  "Lorton Community Center": {
   "previousSummary": "Fairfax County community center listed in a 2026 party guide as a DIY party space rental; rates not confirmed.",
-  "reason": "Listed in a 2026 party guide; rates not confirmed."
+  "reason": "Listed in a 2026 party guide; rates not confirmed.",
+  "previousWebsite": "https://arlington.macaronikid.com/guides/6977ef65c2765ac68c9af8b7/2026-birthday-party-guide",
+  "part3": "Website removed: no official location page found."
  },
  "Loudoun Ice Centre": {
   "previousSummary": "Rink has a party room for group events and holds birthday parties per Northern Virginia Magazine; packages/prices not found.",
@@ -358,7 +374,9 @@
  },
  "Mulberry Lane Alexandria": {
   "previousSummary": "Play-and-party space with room rentals per a 2026 Arlington party guide; pricing not found.",
-  "reason": "2026 Arlington party guide."
+  "reason": "2026 Arlington party guide.",
+  "previousWebsite": "https://northernvirginiamag.com/family/2024/11/22/mulberry-lane-blends-a-play-space-with-a-coworking-cafe-in-del-ray/",
+  "part3": "Website removed: no official location page found."
  },
  "Muse Paintbar Ashburn (One Loudoun)": {
   "previousSummary": "Kids' Party from $45/person (painting + drink ticket + Instax rental); groups of 10+; about 2.5 hrs; outside food OK, no outside alcohol.",
@@ -433,7 +451,9 @@
  },
  "Sandbox VR Tysons": {
   "previousSummary": "Team VR experiences; best for tweens and teens; contact for pricing (Arlington Magazine, 2023).",
-  "reason": "Arlington Magazine, 2023."
+  "reason": "Arlington Magazine, 2023.",
+  "previousWebsite": "https://www.arlingtonmagazine.com/13-birthday-party-spots-kiddos-will-love/",
+  "part3": "Website removed: no official location page found."
  },
  "Scramble Alexandria": {
   "previousSummary": "Packages start at $300 (2023 Arlington Magazine, 2 hrs play, pizza, fruit, water, favors). Confirm current pricing.",
@@ -451,7 +471,8 @@
  },
  "Sky Zone Dulles Town Center": {
   "previousSummary": "Opened Feb 2026 at Dulles Town Center. Chain-wide party packages (jump time + party room + pizza); local pricing not verified.",
-  "reason": "Opened Feb 2026; chain-wide packages; local pricing not verified."
+  "reason": "Opened Feb 2026; chain-wide packages; local pricing not verified.",
+  "previousWebsite": "https://www.skyzone.com/locations"
  },
  "Sky Zone Manassas": {
   "previousSummary": "Chain-wide party packages (jump time + party room + pizza); local pricing not verified. ZIP inferred from Sudley Rd, Manassas.",
@@ -486,7 +507,8 @@
  "Sportrock Alexandria": {
   "previousSummary": "Climbing party: 90 min instructed climbing + 45 min party room; $400 for 10 climbers, +$38 each (max 12 at Lorton); 6+ at Lorton; full payment at booking.",
   "reason": "The \"max 12 at Lorton; 6+ at Lorton\" limits were applied here only because they sit in the same shared text; verify per location.",
-  "previousPrice": 400
+  "previousPrice": 400,
+  "previousWebsite": "https://portal.sportrock.com/alexandria/n/events-meetups"
  },
  "Sportrock Lorton": {
   "previousSummary": "Climbing party: 90 min instructed climbing + 45 min party room; $400 for 10 climbers, +$38 each (max 12 at Lorton); 6+ at Lorton; full payment at booking.",
@@ -518,7 +540,8 @@
  },
  "The Little Gym Dulles Landing": {
   "previousSummary": "Listed on The Little Gym DC-region page; party details and phone not verified.",
-  "reason": "Listed on The Little Gym DC-region page; party details and phone not verified."
+  "reason": "Listed on The Little Gym DC-region page; party details and phone not verified.",
+  "previousWebsite": "https://www.thelittlegym.com/regions/washington-dc"
  },
  "The Little Gym Gainesville": {
   "previousSummary": "Address/phone from directory listings, which conflict (Virginia Gateway center vs Atlas Walk Way); confirm before relying. Chain offers birthday parties at all gyms.",
@@ -531,7 +554,9 @@
  "Ultrazone Laser Tag Bailey's Crossroads": {
   "previousSummary": "Packages from $259.90 (2023 Arlington Magazine): laser tag, tokens, party room, pizza, soft drinks, goodie bags; min 10 guests. Confirm.",
   "reason": "Dropped $259.90 (2023 Arlington Magazine).",
-  "previousPrice": 260
+  "previousPrice": 260,
+  "previousWebsite": "https://teambuilding.com/biz/ultrazone-baileys-crossroads",
+  "part3": "Website removed: no official location page found."
  },
  "Unique and Special Kids Spa": {
   "previousSummary": "Spa-style party packages (manicures, pampering); typically $200+ per local guide (secondhand).",
@@ -539,7 +564,9 @@
  },
  "Unplug and Play Indoor Play Adventure": {
   "previousSummary": "Open play, climbing structure and pirate ship; party packages per a 2026 guide, pricing not confirmed. Listed city is Montclair (Dumfries area).",
-  "reason": "2026 guide; listed city is Montclair (Dumfries area)."
+  "reason": "2026 guide; listed city is Montclair (Dumfries area).",
+  "previousWebsite": "https://arlington.macaronikid.com/guides/6977ef65c2765ac68c9af8b7/2026-birthday-party-guide",
+  "part3": "Website removed: no official location page found."
  },
  "UP! Ultimate Adventure Park": {
   "previousSummary": "17,000 sq ft: 36 climbing walls, ropes course, slides, arcade, cafe. Opened early 2025. Party packages and prices not confirmed.",
@@ -919,7 +946,9 @@
  },
  "AR Workshop Leesburg": {
   "previousSummary": "AR Workshop offers DIY kids private parties; current status of this location not re-verified (source date unclear).",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://www.arworkshop.com/loudoun",
+  "part3": "Website removed: no official location page found."
  },
  "Urban Air Adventure Park Gainesville": {
   "previousSummary": "Small Squad $199.99 for 5 guests (2 hr); 10-guest Unlimited Play $399.99; extra guests $39.99; cookie cake $29.99 add-on (fall 2026 page).",
@@ -941,11 +970,13 @@
  },
  "K1 Speed Manassas": {
   "previousSummary": "Same junior party format as Dulles (formerly Autobahn Indoor Speedway, Manassas Mall); check location pricing.",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://www.k1speed.com/groups-parties.html"
  },
  "Slick City Action Park Woodbridge": {
   "previousSummary": "Opened June 2026 in Potomac Mills; customizable party packages via events staff, no prices seen.",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://slickcity.com/default/parties/"
  },
  "Lucky Strike Falls Church": {
   "previousSummary": "Birthday promo code FALLBDAY (birthday star bowls free, events by 11/30/26); package prices on site. Formerly Bowl America.",
@@ -977,7 +1008,8 @@
  },
  "Round1 Bowling & Arcade Potomac Mills": {
   "previousSummary": "Birthday/party packages listed on chain site; prices not seen.",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://www.round1usa.com/"
  },
  "Uptown Alley Manassas": {
   "previousSummary": "Birthday parties offered (bowling, arcade); prices not seen.",
@@ -1254,12 +1286,14 @@
  "Bach to Rock Herndon": {
   "previousSummary": "Music-school parties: Rock City (4-6), Karaoke (6+), Rock Band with studio recording (7+), DJ (10+). Price/size not listed. Party page shows alt phone 703-657-2830.",
   "reason": "",
-  "part2c": "Pricing from owner screenshots of each location's bachtorock.com music-parties page, Dec 2 2026. Base price covers up to 12 guests; no maximum stated."
+  "part2c": "Pricing from owner screenshots of each location's bachtorock.com music-parties page, Dec 2 2026. Base price covers up to 12 guests; no maximum stated.",
+  "previousWebsite": "https://www.bachtorock.com/?p=3980"
  },
  "Bach to Rock Fairfax": {
   "previousSummary": "Music-school parties: Rock City (4-6), Karaoke (6+), Rock Band with studio recording (7+), DJ (10+). Price/size not listed.",
   "reason": "",
-  "part2c": "Pricing from owner screenshots of each location's bachtorock.com music-parties page, Dec 2 2026. Base price covers up to 12 guests; no maximum stated."
+  "part2c": "Pricing from owner screenshots of each location's bachtorock.com music-parties page, Dec 2 2026. Base price covers up to 12 guests; no maximum stated.",
+  "previousWebsite": "https://www.bachtorock.com:443/fairfax"
  },
  "Bach to Rock South Riding": {
   "previousSummary": "Music-school parties: Rock City (4-6), Karaoke (6+), Rock Band with studio recording (7+), DJ (10+); goodie bag and recording copy for each guest. Price not listed.",
@@ -1288,7 +1322,8 @@
  },
  "Build-A-Bear Workshop Potomac Mills": {
   "previousSummary": "Build-A-Party packages with a Party Leader for groups of 5+; private before/after-hours parties available. Prices not published on page seen.",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://bbng-014.dx.commercecloud.salesforce.com/s/buildabear-us/brand-help-party-home.html"
  },
  "Pinot's Palette Dulles": {
   "previousSummary": "Kids painting parties about 2 hrs (about 1.5 hrs painting, then cake/pizza); bring your own food. Pricing not published; call.",
@@ -1386,11 +1421,14 @@
  },
  "Kwon's Champion School": {
   "previousSummary": "Taekwondo school; birthday parties listed among its offerings. No packages or prices seen; call for details.",
-  "reason": ""
+  "reason": "",
+  "previousWebsite": "https://enrichment.kids/va/gainesville/kwons-champion-school-summer-camps",
+  "part3": "Website removed: no official location page found."
  },
  "Bluemont Local": {
   "previousSummary": "Indoor playground (opened Nov 2025) with party options; contact for pricing.",
-  "reason": "Possible duplicate of \"Bluemont Local Playground\". Website field is a news article; fix in Part 3."
+  "reason": "Possible duplicate of \"Bluemont Local Playground\". Website field is a news article; fix in Part 3.",
+  "part3": "Website removed: no official location page found."
  },
  "Bricks and Minifigs Loudoun": {
   "reason": "Address from Herndon page (\"200 Fort Evans Rd NE, opening, date not announced\"); opening date and party details unconfirmed, so flagged."
