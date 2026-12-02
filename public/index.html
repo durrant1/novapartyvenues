@@ -194,7 +194,7 @@
   makeMs("setting", [{ v: "Indoor", l: "Indoor" }, { v: "Outdoor", l: "Outdoor" }], "Any", "settings");
   makeMs("price", [{ v: "0-199", l: "Under $200" }, { v: "200-399", l: "$200 to $399" }, { v: "400-699", l: "$400 to $699" }, { v: "700-99999", l: "$700 and up" }], "Any", "price ranges");
   makeMs("food", [{ v: "Yes", l: "Food included" }, { v: "Add-on", l: "Food as an add-on" }, { v: "No", l: "Bring your own food" }], "Any", "options");
-  makeMs("catering", [{ v: "Yes", l: "Outside food allowed" }, { v: "Cake only", l: "Cake or cupcakes only" }], "Any", "options");
+  makeMs("catering", [{ v: "Yes", l: "Outside food allowed" }, { v: "Cake only", l: "Cake or cupcakes only" }, { v: "Fee", l: "Outside food for a fee" }], "Any", "options");
 
   ["q", "guests", "age"].forEach(function (id) { $(id).addEventListener("input", function () { render(true); }); });
   ["pricedOnly", "sort"].forEach(function (id) { $(id).addEventListener("change", function () { render(); }); });
@@ -239,7 +239,7 @@
     if (F.food.length && F.food.indexOf(v.f) === -1) return false;
     if (F.catering.length && F.catering.indexOf(v.k) === -1) return false;
     if (F.price.length) {
-      if (v.pr == null) return false;
+      if (v.pr == null || v.pu) return false;   // per-person / per-hour prices are not totals, so they stay out of the price bands
       if (!F.price.some(function (r) { var b = r.split("-"); return v.pr >= parseFloat(b[0]) && v.pr <= parseFloat(b[1]); })) return false;
     }
     if ($("pricedOnly").checked && v.pr == null) return false;
@@ -258,7 +258,7 @@
     var byName = function (a, b) { return a.n.localeCompare(b.n); };
     if (s === "name") return list.sort(byName);
     if (s === "priceAsc") return list.sort(function (a, b) {
-      var pa = a.pr == null ? Infinity : a.pr, pb = b.pr == null ? Infinity : b.pr;
+      var pa = a.pr == null || a.pu ? Infinity : a.pr, pb = b.pr == null || b.pu ? Infinity : b.pr;
       return pa === pb ? byName(a, b) : pa - pb;
     });
     if (s === "capDesc") return list.sort(function (a, b) {
@@ -282,6 +282,7 @@
     if (v.f === "No") tags.push("Bring your own food");
     if (v.k === "Yes") tags.push("Outside food OK");
     if (v.k === "Cake only") tags.push("Outside cake only");
+    if (v.k === "Fee") tags.push("Outside food: fee applies");
     var title = slug ? '<a href="/venues/' + esc(slug) + '/">' + esc(v.n) + '</a>' : esc(v.n);
     var actions = "";
     if (v.w) actions += '<a class="btn primary" href="' + esc(v.w) + '" target="_blank" rel="noopener nofollow">Website</a>';
@@ -294,7 +295,7 @@
       '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + badges + '</div>' +
       '<div class="card-body"><h3>' + title + '</h3>' +
       '<div class="loc">' + esc(v.c) + (v.c === "Mobile" || v.c === "Unknown" ? "" : ", VA") + '</div>' +
-      (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + '</div>' : '<div class="price none">Price not published</div>') +
+      (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : "") + '</div>' : '<div class="price none">Price not published</div>') +
       '<div class="specs"><div><b>' + esc(guests) + '</b><span>Guests</span></div><div><b>' + esc(v.age || "Ask venue") + '</b><span>Ages</span></div><div><b>' + esc(setting) + '</b><span>Setting</span></div></div>' +
       (v.pn ? '<p class="note">' + esc(v.pn) + '</p>' : "") +
       (tags.length ? '<div class="tags">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
@@ -344,7 +345,7 @@
     return '<div class="pop t' + tIdx(v.t) + '">' + favBtnHtml(v.n) + '<span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' +
       '<strong>' + (slug ? '<a href="/venues/' + esc(slug) + '/">' + esc(v.n) + '</a>' : esc(v.n)) + '</strong>' +
       '<div>' + esc(v.c) + ', VA</div>' +
-      '<div class="pp">' + (v.pr != null ? "From " + money(v.pr) : "Price not published") + '</div>' +
+      '<div class="pp">' + (v.pr != null ? "From " + money(v.pr) + (v.pu ? " " + v.pu : "") : "Price not published") + '</div>' +
       '<div class="pl">' + (slug ? '<a href="/venues/' + esc(slug) + '/">Details</a>' : "") +
       (v.a ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.a) + '" target="_blank" rel="noopener">Directions</a>' : "") + '</div></div>';
   }

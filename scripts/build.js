@@ -49,8 +49,10 @@ const cityLine = (v) => (v.c === 'Mobile' ? 'Mobile service' : v.c === 'Unknown'
 const sizeText = (v) => (v.mn != null && v.mx != null ? v.mn + '-' + v.mx + ' guests' : v.mx != null ? 'Up to ' + v.mx + ' guests' : v.mn != null ? 'Minimum ' + v.mn + ' guests' : 'Ask the venue');
 const ageText = (v) => (v.age ? (v.age === 'All ages' ? 'All ages' : 'Ages ' + v.age) : 'Ask the venue');
 const foodText = (v) => ({ Yes: 'Food included in packages', 'Add-on': 'Food available as an add-on', No: 'Bring your own food' }[v.f] || 'Ask the venue');
-const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only' }[v.k] || 'Not stated');
-const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) : 'Not published');
+const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only', Fee: 'Outside food allowed for a fee' }[v.k] || 'Not stated');
+const puText = (v) => (v.pu ? ' ' + v.pu : '');
+const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) + puText(v) : 'Not published');
+const endStop = (t) => (/[.!?]$/.test(t) ? t : t + '.');
 
 function parseAddr(a) {
   const m = a.match(/^(.*),\s*([^,]+),\s*(?:VA|Virginia)\s*(\d{5}(?:-\d{4})?)?$/);
@@ -148,7 +150,7 @@ function card(v) {
     '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + (v.grp ? '<span class="badge multi">Multiple locations</span>' : '') + '</div>' +
     '<div class="card-body"><h3><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a></h3>' +
     '<div class="loc">' + esc(cityLine(v)) + '</div>' +
-    (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + '</div>' : '<div class="price none">Price not published</div>') +
+    (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : '') + '</div>' : '<div class="price none">Price not published</div>') +
     '<div class="specs"><div><b>' + esc(guests) + '</b><span>Guests</span></div><div><b>' + esc(v.age || 'Ask venue') + '</b><span>Ages</span></div><div><b>' + esc(setting) + '</b><span>Setting</span></div></div>' +
     (v.pn ? '<p class="note">' + esc(v.pn) + '</p>' : '') + '</div></article>';
 }
@@ -179,7 +181,7 @@ function venuePage(v) {
   const bc = crumbs(trail);
 
   const guests = v.mn != null && v.mx != null ? v.mn + '-' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : 'Ask venue';
-  const stats = [[v.pr != null ? money(v.pr) : 'Not listed', 'Starting price'], [guests, 'Guests'], [v.age || 'Ask venue', 'Ages'], [v.s === 'Both' ? 'Indoor & outdoor' : v.s || 'Ask venue', 'Setting']];
+  const stats = [[v.pr != null ? money(v.pr) + (v.pu ? ' ' + v.pu : '') : 'Not listed', 'Starting price'], [guests, 'Guests'], [v.age || 'Ask venue', 'Ages'], [v.s === 'Both' ? 'Indoor & outdoor' : v.s || 'Ask venue', 'Setting']];
   const statHtml = '<div class="stats">' + stats.map((r) => '<div class="stat"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>';
   let facts = '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd><dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>';
   if (v.a) facts += '<dt>Address</dt><dd>' + esc(v.a) + '</dd>';
@@ -208,7 +210,7 @@ function venuePage(v) {
     ld.push(biz);
   }
   const bits = [v.n + ' (' + typeLabel(v.t) + ') in ' + cityLine(v) + '.'];
-  if (v.pr != null) bits.push('Packages from ' + money(v.pr) + '.');
+  if (v.pr != null) bits.push('Packages from ' + money(v.pr) + puText(v) + '.');
   if (v.mx != null) bits.push('Up to ' + v.mx + ' guests.');
   bits.push('Compare prices, ages and food policies.');
   return layout({ title: clip(v.n + ' | Kids’ Birthday Parties, ' + cityLine(v), 70), desc: clip(bits.join(' '), 155), path: venueUrl(v), body, noindex: !!v.fl, jsonld: ld });
@@ -225,7 +227,7 @@ function settingSentence(list) {
   return parts.length ? 'By setting, ' + joinList(parts) + '.' : '';
 }
 function priceSentence(list) {
-  const p = list.filter((v) => v.pr != null).map((v) => v.pr);
+  const p = list.filter((v) => v.pr != null && !v.pu).map((v) => v.pr);
   return p.length >= 2 ? 'Published starting prices range from ' + money(Math.min(...p)) + ' to ' + money(Math.max(...p)) + ' (' + p.length + ' of ' + list.length + ' venues list one).' : '';
 }
 function topCounts(list, key, fmt, k) {
@@ -269,7 +271,7 @@ for (const t of types) write('types/' + slugify(t) + '/index.html', typePage(t))
   const groups = groupBy(LIVE.map((v) => Object.assign({}, v, { g: v.c === 'Unknown' ? 'Other' : v.c === 'Mobile' ? 'Mobile services' : v.c })), 'g');
   const names = Object.keys(groups).sort((a, b) => (a === 'Other') - (b === 'Other') || a.localeCompare(b));
   const sections = names.map((g) => '<h2>' + esc(g) + ' (' + groups[g].length + ')</h2>\n<ul class="plain">' +
-    groups[g].sort((a, b) => a.n.localeCompare(b.n)).map((v) => '<li><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a> <span class="meta">' + esc(typeLabel(v.t)) + (v.pr != null ? ' &middot; from ' + money(v.pr) : '') + '</span></li>').join('') + '</ul>').join('\n');
+    groups[g].sort((a, b) => a.n.localeCompare(b.n)).map((v) => '<li><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a> <span class="meta">' + esc(typeLabel(v.t)) + (v.pr != null ? ' &middot; from ' + money(v.pr) + esc(puText(v)) : '') + '</span></li>').join('') + '</ul>').join('\n');
   const body = bc.html + '\n<div class="phero"><h1>All Kids’ Birthday Party Venues in Northern Virginia</h1>\n<p class="lead">' + plural(LIVE.length, 'venue') + ', grouped by city. <a href="/">Search and filter instead.</a></p></div>\n' + sections;
   write('venues/index.html', layout({ title: 'All Kids’ Birthday Party Venues in Northern Virginia | ' + BRAND,
     desc: clip('Browse all ' + LIVE.length + ' researched kids’ birthday party venues in Northern Virginia, grouped by city.', 155), path: '/venues/', body, jsonld: [bc.ld] }));
