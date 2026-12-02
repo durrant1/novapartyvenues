@@ -304,3 +304,4 @@ ul.plain li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside
 .statusbar.members, .statusbar.booking, .statusbar.seasonal { border-color: var(--blue); }
 .statusbar.closed { border-color: var(--warn-ink); }
 .pricebox .promo { margin-top: 6px; }
+.quiet { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }

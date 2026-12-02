@@ -50,12 +50,17 @@ const joinList = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') 
 const ALLTYPES = Array.from(new Set(ALL.map((v) => v.t))).sort();
 const tIdx = (t) => ALLTYPES.indexOf(t) % 12;
 const cityLine = (v) => (v.c === 'Mobile' ? 'Mobile service' : v.c === 'Unknown' ? 'Virginia' : v.c + ', VA');
-const sizeText = (v) => (v.mn != null && v.mx != null ? v.mn + '-' + v.mx + ' guests' : v.mx != null ? 'Up to ' + v.mx + ' guests' : v.mn != null ? 'Minimum ' + v.mn + ' guests' : 'Ask the venue');
-const ageText = (v) => (v.age ? (v.age === 'All ages' ? 'All ages' : 'Ages ' + v.age) : 'Ask the venue');
-const foodText = (v) => ({ Yes: 'Food included in packages', 'Add-on': 'Food available as an add-on', No: 'Bring your own food' }[v.f] || 'Ask the venue');
-const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only', Fee: 'Outside food allowed for a fee', No: 'No outside food' }[v.k] || 'Not stated');
+// Unknowns are hidden, never printed as placeholders. One quiet line covers what is missing.
+const dash = (t) => String(t).replace(/(\d)-(\d)/g, '$1–$2');
+const guestVal = (v) => (v.mn != null && v.mx != null ? v.mn + '–' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : '');
+const settingVal = (v) => (v.s === 'Both' ? 'Indoor & outdoor' : v.s || '');
+const quietLine = (v) => { const g = guestVal(v), a = v.age; return !g && !a ? 'Call for ages and group size' : !g ? 'Call for group size' : !a ? 'Call for ages' : ''; };
+const sizeText = (v) => (v.mn != null && v.mx != null ? v.mn + '–' + v.mx + ' guests' : v.mx != null ? 'Up to ' + v.mx + ' guests' : v.mn != null ? 'Minimum ' + v.mn + ' guests' : '');
+const ageText = (v) => (v.age ? (v.age === 'All ages' ? 'All ages' : 'Ages ' + dash(v.age)) : '');
+const foodText = (v) => ({ Yes: 'Food included in packages', 'Add-on': 'Food available as an add-on', No: 'Bring your own food' }[v.f] || '');
+const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only', Fee: 'Outside food allowed for a fee', No: 'No outside food' }[v.k] || '');
 const puText = (v) => (v.pu ? ' ' + v.pu : '');
-const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) + puText(v) : 'Not published');
+const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) + puText(v) : '');
 // Status: st = seasonal | booking | members | closed (missing = open); sd = short detail shown to parents.
 const STATUS_DEFAULT = { seasonal: 'Seasonal', booking: 'Booking opens later', members: 'Members only', closed: 'Closed' };
 const statusText = (v) => (v.st ? v.sd || STATUS_DEFAULT[v.st] || '' : '');
@@ -77,7 +82,7 @@ for (const v of ALL) {
   v.slug = slugify(v.n);
   if (used.has(v.slug)) throw new Error('Duplicate slug: ' + v.slug);
   used.add(v.slug);
-  v.index = !v.fl;            // venues flagged "details to confirm" get noindex and no sitemap entry
+  v.index = true;             // every published venue has a page, a sitemap entry and the same count everywhere; fl only adds the "details to confirm" notice
 }
 const byGrp = groupBy(ALL.filter((v) => v.grp), 'grp');
 const LIVE = ALL.filter((v) => v.index);
@@ -158,14 +163,14 @@ function itemList(list) {
 }
 
 function card(v) {
-  const guests = v.mn != null && v.mx != null ? v.mn + '-' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : 'Ask venue';
-  const setting = v.s === 'Both' ? 'In & out' : v.s || 'Ask venue';
+  const specList = [[guestVal(v), 'Guests'], [v.age ? dash(v.age) : '', 'Ages'], [settingVal(v), 'Setting']].filter((r) => r[0]);
+  const specs = specList.length ? '<div class="specs" style="grid-template-columns:repeat(' + specList.length + ',1fr)">' + specList.map((r) => '<div><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' : '';
   return '<article class="card t' + tIdx(v.t) + '">' + favBtn(v.n) +
     '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + (v.grp ? '<span class="badge multi">Multiple locations</span>' : '') + (v.st ? '<span class="badge status">' + esc(statusText(v)) + '</span>' : '') + '</div>' +
     '<div class="card-body"><h3><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a></h3>' +
     '<div class="loc">' + esc(cityLine(v)) + '</div>' +
-    (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : '') + '</div>' : '<div class="price none">Price not published</div>') +
-    '<div class="specs"><div><b>' + esc(guests) + '</b><span>Guests</span></div><div><b>' + esc(v.age || 'Ask venue') + '</b><span>Ages</span></div><div><b>' + esc(setting) + '</b><span>Setting</span></div></div>' +
+    (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : '') + '</div>' : '') +
+    specs + (quietLine(v) ? '<p class="quiet">' + quietLine(v) + '</p>' : '') +
     (v.pn ? '<p class="note">' + esc(v.pn) + '</p>' : '') + '</div></article>';
 }
 const grid = (list) => '<div class="grid">' + list.map(card).join('\n') + '</div>';
@@ -194,10 +199,9 @@ function venuePage(v) {
   trail.push({ name: v.n, url: venueUrl(v) });
   const bc = crumbs(trail);
 
-  const guests = v.mn != null && v.mx != null ? v.mn + '-' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : 'Ask venue';
-  const stats = [[v.pr != null ? money(v.pr) + (v.pu ? ' ' + v.pu : '') : 'Not listed', 'Starting price'], [guests, 'Guests'], [v.age || 'Ask venue', 'Ages'], [v.s === 'Both' ? 'Indoor & outdoor' : v.s || 'Ask venue', 'Setting']];
-  const statHtml = '<div class="stats">' + stats.map((r) => '<div class="stat"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>';
-  let facts = '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd><dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>';
+  const stats = [[v.pr != null ? money(v.pr) + (v.pu ? ' ' + v.pu : '') : '', 'Starting price'], [guestVal(v), 'Guests'], [v.age ? dash(v.age) : '', 'Ages'], [settingVal(v), 'Setting']].filter((r) => r[0]);
+  const statHtml = (stats.length ? '<div class="stats">' + stats.map((r) => '<div class="stat"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' : '') + (quietLine(v) ? '<p class="quiet">' + quietLine(v) + '</p>' : '');
+  let facts = (foodText(v) ? '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd>' : '') + (cateringText(v) ? '<dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>' : '');
   if (v.a) facts += '<dt>Address</dt><dd>' + esc(v.a) + '</dd>';
   if (v.p) facts += '<dt>Phone</dt><dd><a href="tel:' + esc(v.p.replace(/[^0-9+]/g, '')) + '">' + esc(v.p) + '</a></dd>';
 
@@ -229,7 +233,7 @@ function venuePage(v) {
   if (v.pr != null) bits.push('Packages from ' + money(v.pr) + puText(v) + '.');
   if (v.mx != null) bits.push('Up to ' + v.mx + ' guests.');
   bits.push('Compare prices, ages and food policies.');
-  return layout({ title: clip(v.n + ' | Kids’ Birthday Parties, ' + cityLine(v), 70), desc: clip(bits.join(' '), 155), path: venueUrl(v), body, noindex: !!v.fl, jsonld: ld });
+  return layout({ title: clip(v.n + ' | Kids’ Birthday Parties, ' + cityLine(v), 70), desc: clip(bits.join(' '), 155), path: venueUrl(v), body, jsonld: ld });
 }
 for (const v of ALL) write('venues/' + v.slug + '/index.html', venuePage(v));
 

@@ -24,7 +24,10 @@ window.COORDS = {
   38.96618,
   -77.39678
  ],
- "Brown's Chapel (Reston Association)": [38.97256, -77.34049],
+ "Brown's Chapel (Reston Association)": [
+  38.97256,
+  -77.34049
+ ],
  "Bull Run Park / Atlantis Waterpark": [
   38.80268,
   -77.47857
@@ -212,9 +215,6 @@ window.COORDS = {
  "Scramble Indoor Play": [
   38.88046,
   -77.17164
- ],
-  39.05791,
-  -77.44535
  ],
  "Signal Bay Waterpark": [
   38.75457,
