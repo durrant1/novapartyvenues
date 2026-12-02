@@ -9,7 +9,8 @@
  },
  "Clay Cafe": {
   "previousSummary": "$7-$10 per person plus pottery cost; 10-person minimum; $75 deposit",
-  "reason": ""
+  "reason": "",
+  "part4": "Audit says venue site shows 703-534-7600; kept 703-636-2064 that the owner confirmed by phone on Nov 2026. Resolve."
  },
  "Dave & Buster's Fairfax": {
   "previousSummary": "Packages from $19.99-$38.99 per guest (10-20 guests, food incl.); price varies by location",
@@ -38,7 +39,8 @@
  "Lake Fairfax Park": {
   "previousSummary": "Picnic areas/shelters 60-500 ppl; half-day from $60 (Mon-Thu), full day $75-$520; 2026 rates",
   "reason": "2026 rates per county page.",
-  "previousPrice": 60
+  "previousPrice": 60,
+  "part4": "phone was 703-471-5415; picnic reservations line chosen over main 703-324-7329"
  },
  "Lake House (Reston Association)": {
   "previousSummary": "$150-$350 per hour (may now be 4-hour packages); confirm with RA",
@@ -68,7 +70,8 @@
  "Topgolf Loudoun": {
   "previousSummary": "Event packages from $54 per person (13+ players); 2 hours of play",
   "reason": "Source said \"13+ players\" but guest range is 7–24; conflict not resolved, so the 13+ claim was left out.",
-  "previousWebsite": "https://topgolf.com/us/loudoun/plan-an-event/company-events/"
+  "previousWebsite": "https://topgolf.com/us/loudoun/plan-an-event/company-events/",
+  "part4": "phone was (703) 763-2020"
  },
  "Walker Nature Center": {
   "previousSummary": "Space rental from $50/hour (member); party program pricing not published",
@@ -84,11 +87,13 @@
  },
  "Children's Science Center Lab Fairfax": {
   "previousSummary": "2 hr private use with party attendant and STEM activity; bring nut-free food (2026 guide).",
-  "reason": "2026 guide."
+  "reason": "2026 guide.",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Ida Lee Park Recreation Center": {
   "previousSummary": "Banquet hall (130 seated, own caterer allowed) and small rooms rentable; rental desk 703-737-2371. Kids pool/party packages and prices not confirmed; call.",
-  "reason": "Kids party/pool packages and prices not confirmed."
+  "reason": "Kids party/pool packages and prices not confirmed.",
+  "part4": "phone was 703-777-1368; rental desk chosen over 703-737-7155"
  },
  "810 Entertainment Dulles Town Center": {
   "previousSummary": "Opened Nov 2025: 26 lanes, arcade, mini golf, laser tag, axe throwing (12+). Has private party rooms; kids party packages and prices not confirmed.",
@@ -137,7 +142,8 @@
  "Hidden Pond Nature Center": {
   "previousSummary": "Nature Birthday $250 (3-hr basement rental + 1-hr hike/animal program, up to 25, weekends); Campfire party $275 (Fridays). Prices from a 2021 flyer, confirm. Park",
   "reason": "Dropped $250 / $275 (2021 flyer). Original text cut off after \"Park\".",
-  "previousPrice": 250
+  "previousPrice": 250,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Chantilly Academy Gymnastics": {
   "previousSummary": "Hosts birthday parties per Northern Virginia Magazine listing; no phone, packages or prices seen.",
@@ -167,7 +173,8 @@
  },
  "Dulles Golf Center & Sports Park": {
   "previousSummary": "2-hr parties: choose up to 3 activities (batting cages, putt-putt, driving range, team sports); attendant, pavilion, tables. Pricing not seen.",
-  "reason": "Pricing not seen. No guest count found."
+  "reason": "Pricing not seen. No guest count found.",
+  "part4": "Batting cages removed: audit says permanently closed."
  },
  "Friendship Firehouse Museum": {
   "previousSummary": "Museum tour, fire safety role-play, banner design, mini fire hat parade (2017 article). Verify still offered.",
@@ -194,7 +201,8 @@
  "James S. Long Regional Park": {
   "previousSummary": "Per-day: 2 small pavilions (25) $60; 1 large (200) $295. Half price weekdays except holidays. Brochure 2021 rates; charcoal grills.",
   "reason": "Dropped $60 / $295 per day (2021 brochure).",
-  "previousPrice": 60
+  "previousPrice": 60,
+  "part4": "phone was 703-792-8320"
  },
  "Fairfax Station Railroad Museum Community Room": {
   "previousSummary": "Community room holds 70 standing; listed rental range $0-130 weekdays, $0-200 weekends (Cvent), AV $50. Kids' party use not confirmed.",
@@ -206,7 +214,8 @@
  },
  "InCourage Martial Arts Ashburn": {
   "previousSummary": "Reviewers mention birthday parties here and a 2026 party guide lists InCourage as a party option; packages/prices not found.",
-  "reason": "Reviewer mentions and a 2026 party guide."
+  "reason": "Reviewer mentions and a 2026 party guide.",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Gym America Gymnastics & Dance Center": {
   "previousSummary": "Directory listing says birthday parties are offered; packages and prices not found. Phone is a 540 number from the listing.",
@@ -220,7 +229,8 @@
  },
  "Fairfax Ice Arena": {
   "previousSummary": "Northern Virginia Magazine rink guide says groups can book to celebrate birthdays; packages/prices not found.",
-  "reason": "Northern Virginia Magazine rink guide."
+  "reason": "Northern Virginia Magazine rink guide.",
+  "part4": "phone was none"
  },
  "Dulles Sportsplex": {
   "previousSummary": "Reviewers describe decorated party rooms and staff-handled food/drinks; packages/prices not found.",
@@ -288,7 +298,8 @@
  },
  "Brentsville Historic Centre (Union Church and Schoolhouse)": {
   "previousSummary": "Union Church rental holds 80, available year-round; schoolhouse and grounds also rentable (2017 article, fees not listed). Birthdays not named.",
-  "reason": "2017 article; fees not listed; birthdays not named."
+  "reason": "2017 article; fees not listed; birthdays not named.",
+  "part4": "phone was 703-792-5546"
  },
  "Joseph Hensley Park (Alexandria Picnic Reservation)": {
   "previousSummary": "Reservable via City RPCA, 4-hr blocks, book in person at Lee Center; fee not listed. Shelter details unconfirmed.",
@@ -316,17 +327,20 @@
  "Lake Ridge Golf & Marina Park": {
   "previousSummary": "Per-day: 4 small pavilions (25) $60; medium tent (75) $120; large (150) $230. Half price weekdays except holidays. 2021 rates.",
   "reason": "Dropped 2021 rates ($60/$120/$230 per day, half price weekdays).",
-  "previousPrice": 60
+  "previousPrice": 60,
+  "part4": "phone was 703-792-8992"
  },
  "Leesylvania State Park Picnic Shelters": {
   "previousSummary": "Large covered shelter $130/day; Lee's Landing shelter $400 (state fee schedule). Plus tax and parking fee. Address from general knowledge, not on pages fetched.",
   "reason": "State fee schedule. Address came from general knowledge, not a fetched page; check in Part 4.",
-  "previousPrice": 130
+  "previousPrice": 130,
+  "part4": "phone was 703-730-8207; park office chosen over 703-583-6904 and 800-933-7275 | address was 16236 Neabsco Rd, Woodbridge, VA 22191"
  },
  "Locust Shade Park": {
   "previousSummary": "Per-day: 3 small pavilions (25) $60; 4 medium (50) $84; 1 large (200) $295. Half price weekdays except holidays. Brochure 2021 rates.",
   "reason": "Dropped 2021 brochure rates ($60/$84/$295 per day, half price weekdays).",
-  "previousPrice": 60
+  "previousPrice": 60,
+  "part4": "phone was 703-792-8780"
  },
  "Lorton Community Center": {
   "previousSummary": "Fairfax County community center listed in a 2026 party guide as a DIY party space rental; rates not confirmed.",
@@ -336,7 +350,8 @@
  },
  "Loudoun Ice Centre": {
   "previousSummary": "Rink has a party room for group events and holds birthday parties per Northern Virginia Magazine; packages/prices not found.",
-  "reason": "Northern Virginia Magazine."
+  "reason": "Northern Virginia Magazine.",
+  "part4": "phone was none"
  },
  "Lucky Strike Tysons Corner": {
   "previousSummary": "Kids party booking online up to 6 months ahead; customizable food/drink packages. Package prices not published. Fall 2026 birthday promo seen.",
@@ -356,7 +371,8 @@
  },
  "Manna Pottery Sterling": {
   "previousSummary": "Listing says birthday parties and private events offered; drop-in painting about $12/person (2024). Address differs in one 2024 article (36 Pidgeon Hill Dr); verify.",
-  "reason": "Dropped drop-in painting about $12/person (2024). Address differs in one 2024 article (36 Pidgeon Hill Dr); verify in Part 4."
+  "reason": "Dropped drop-in painting about $12/person (2024). Address differs in one 2024 article (36 Pidgeon Hill Dr); verify in Part 4.",
+  "part4": "address was 20725 Wood Quay Dr, #360, Sterling, VA 20166"
  },
  "Meadow Lane Park Shelter (Town of Vienna)": {
   "previousSummary": "Town resident $50 (up to 5 hrs); non-resident $100 (4 hrs). Apr 1-Oct 31, reservations open Mar 1. Capacity not listed.",
@@ -393,12 +409,14 @@
  "Nokesville Park": {
   "previousSummary": "One large pavilion (200 people), $295/day (2021 brochure rate).",
   "reason": "Dropped $295/day (2021 brochure).",
-  "previousPrice": 295
+  "previousPrice": 295,
+  "part4": "phone was 703-792-8320"
  },
  "NoVA Ninja Ashburn": {
   "previousSummary": "Ninja obstacle course parties from $180 (NoVA Magazine, June 2022); confirm current price.",
   "reason": "Dropped $180 (NoVA Magazine, June 2022).",
-  "previousPrice": 180
+  "previousPrice": 180,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "NoVA Ninja Sterling": {
   "previousSummary": "Ninja obstacle party from $180 per a 2019 article (updated 2022); current price and open status not confirmed.",
@@ -412,7 +430,8 @@
  },
  "Pev's Paintball Park": {
   "previousSummary": "From $46.95/child, 2 hrs private field, gear and 250 paintballs (2024 article). Min 6 weekends, 10 weekdays. Ages 8-9 low-impact option.",
-  "reason": "Dropped $46.95/child (2024 article)."
+  "reason": "Dropped $46.95/child (2024 article).",
+  "part4": "Prices from venue site per audit; weekday minimum not confirmed."
  },
  "Pinstack Sterling": {
   "previousSummary": "Kids packages from $19.99 per child; 10+ guests; see site PDF for package list.",
@@ -442,7 +461,8 @@
  },
  "Rippon Lodge Historic Site": {
   "previousSummary": "County-owned 1747 house; lawns and gardens rentable for outdoor events (2017 article, fees not listed). Contact Historic Preservation for kids party suitability.",
-  "reason": "2017 article; fees not listed."
+  "reason": "2017 article; fees not listed.",
+  "part4": "phone was 703-792-5546"
  },
  "Riverbend Park Shelters": {
   "previousSummary": "Fairfax County Park Authority shelter, full day only (9am-sunset/8pm): $135 Mon-Thu, $185 Fri-Sun/holidays. Two shelters (60 max each): A $135/$185, B $155/$200. Shelter",
@@ -527,16 +547,19 @@
  "Sun & Moon Yoga Studio Arlington": {
   "previousSummary": "Packages start at $250 per local guide: 45-min kids yoga session plus craft; themes available. Bring own food.",
   "reason": "Price from a local guide; confirm on the studio site.",
-  "previousPrice": 250
+  "previousPrice": 250,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "SwimKids Swim School Leesburg": {
   "previousSummary": "A directory listing says SwimKids offers birthday parties; no package details found, call to confirm.",
-  "reason": "Directory listing only."
+  "reason": "Directory listing only.",
+  "part4": "phone was 703-962-7946; main line chosen; also 855-313-0238, 855-232-2006"
  },
  "The Little Gym Arlington": {
   "previousSummary": "Offers kids birthday parties (listed in Arlington 2026 party guide). Pricing not verified; reviewer notes pizza is the only food option.",
   "reason": "Listed in Arlington 2026 party guide; pricing not verified. Old label \"From $460\" came from earlier data and is not confirmed.",
-  "previousPrice": 460
+  "previousPrice": 460,
+  "part4": "Removed From $460: not on venue site."
  },
  "The Little Gym Dulles Landing": {
   "previousSummary": "Listed on The Little Gym DC-region page; party details and phone not verified.",
@@ -560,7 +583,8 @@
  },
  "Unique and Special Kids Spa": {
   "previousSummary": "Spa-style party packages (manicures, pampering); typically $200+ per local guide (secondhand).",
-  "reason": "Dropped \"typically $200+\" (secondhand local guide)."
+  "reason": "Dropped \"typically $200+\" (secondhand local guide).",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Unplug and Play Indoor Play Adventure": {
   "previousSummary": "Open play, climbing structure and pirate ship; party packages per a 2026 guide, pricing not confirmed. Listed city is Montclair (Dumfries area).",
@@ -574,7 +598,8 @@
  },
  "Urban Air Adventure Park Woodbridge": {
   "previousSummary": "Package prices not shown on location page; Small Squad promo (5 guests) runs through 2/1/27. Check booking page.",
-  "reason": "Prices not shown on location page. Guests: 5 is the promo size, not a minimum; check."
+  "reason": "Prices not shown on location page. Guests: 5 is the promo size, not a minimum; check.",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Veterans Memorial Park Pavilions": {
   "previousSummary": "Small pavilion (25 ppl) $60/day, half price weekdays; 75-ppl tents $155, 150-ppl pavilion $275 (2021 county brochure). Playground, skate park, pool on site.",
@@ -637,7 +662,8 @@
  "Burke Lake Park": {
   "previousSummary": "Shelters D-F $110 per 2 hrs; A-C half day $165-$260, full day $260-$375 (fees eff. Jan 2026)",
   "reason": "",
-  "previousPrice": 110
+  "previousPrice": 110,
+  "part4": "phone was 703-323-6600; picnic reservations line chosen over main 703-324-7329"
  },
  "Cake Time DIY": {
   "previousSummary": "Cake and cupcake decorating party; pricing by inquiry",
@@ -656,7 +682,8 @@
  "Clemyjontri Park": {
   "previousSummary": "Shelter $120/2-hr slot (summer), $145 half day, $195 full day; max 60; no electricity",
   "reason": "",
-  "previousPrice": 120
+  "previousPrice": 120,
+  "part4": "phone was 703-388-2807; picnic reservations line chosen over main 703-324-7329"
  },
  "Cox Farms": {
   "previousSummary": "2026 Fall Festival Small Pavilion, 15 admissions: $375 + $250 booking fee ($450 peak); weekends only",
@@ -706,12 +733,14 @@
  },
  "Herndon ArtSpace": {
   "previousSummary": "Community arts center; no party package published",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was 703-956-6590"
  },
  "Herndon Community Center": {
   "previousSummary": "Swim party: 75 min pool + 1 hr party room, up to 15 kids $110; Plus (drinks, paper goods) $135",
   "reason": "",
-  "previousPrice": 110
+  "previousPrice": 110,
+  "part4": "phone was 703-787-7300"
  },
  "Hidden Oaks Nature Center": {
   "previousSummary": "$300 for up to 16 children; $12 each additional child",
@@ -817,7 +846,8 @@
  "Romp n' Roll Fairfax": {
   "previousSummary": "Super Birthday Bash $599 ($549 members); 90 minutes",
   "reason": "",
-  "previousPrice": 549
+  "previousPrice": 549,
+  "part4": "phone was 571-688-5806"
  },
  "Scramble Indoor Play": {
   "previousSummary": "On-site cafe; Falls Church party pricing not published",
@@ -825,7 +855,8 @@
  },
  "Sew Magarbo": {
   "previousSummary": "Sewing studio; party pricing by inquiry",
-  "reason": ""
+  "reason": "",
+  "part4": "address was 44933 George Washington Blvd, Suite 110, Ashburn, VA 20147"
  },
  "Signal Bay Waterpark": {
   "previousSummary": "$275 for 10 children; max 17; seasonal (summer)",
@@ -834,7 +865,8 @@
  },
  "Skate 'n Fun Zone": {
   "previousSummary": "Pizza and unlimited soda included; package prices not shown online",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Sky Zone Springfield": {
   "previousSummary": "Epic $420 for 10 jumpers; $42 each additional; $150 deposit",
@@ -854,7 +886,8 @@
  "The St. James": {
   "previousSummary": "Packages start at $400; contact venue for kids included and food details",
   "reason": "",
-  "previousPrice": 400
+  "previousPrice": 400,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "The Toy Chest (Falls Church)": {
   "previousSummary": "No such business found; may be The Toy Nest in Falls Church",
@@ -887,7 +920,8 @@
   "previousSummary": "Rental areas $110-$280 plus per-guest admission; closed until spring 2027",
   "reason": "",
   "previousPrice": 110,
-  "part2": "Closed until spring 2027."
+  "part2": "Closed until spring 2027.",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Wonder Childhood Discovery": {
   "previousSummary": "$350-$925 for ages 1-6; separate preteen packages",
@@ -934,7 +968,8 @@
  },
  "The Little Gym Falls Church": {
   "previousSummary": "Offers kids birthday parties; pricing and capacity not published on location page.",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "The Little Gym Alexandria (Huntley Meadows)": {
   "previousSummary": "Offers kids birthday parties; pricing and capacity not published on location page.",
@@ -948,7 +983,8 @@
   "previousSummary": "AR Workshop offers DIY kids private parties; current status of this location not re-verified (source date unclear).",
   "reason": "",
   "previousWebsite": "https://www.arworkshop.com/loudoun",
-  "part3": "Website removed: no official location page found."
+  "part3": "Website removed: no official location page found.",
+  "part4": "phone was 571-223-4436; removed: not on venue site; site lists other locations only"
  },
  "Urban Air Adventure Park Gainesville": {
   "previousSummary": "Small Squad $199.99 for 5 guests (2 hr); 10-guest Unlimited Play $399.99; extra guests $39.99; cookie cake $29.99 add-on (fall 2026 page).",
@@ -980,11 +1016,13 @@
  },
  "Lucky Strike Falls Church": {
   "previousSummary": "Birthday promo code FALLBDAY (birthday star bowls free, events by 11/30/26); package prices on site. Formerly Bowl America.",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Lucky Strike Annandale": {
   "previousSummary": "Private rooms for birthday parties; prices on site.",
-  "reason": ""
+  "reason": "",
+  "part4": "Removed guest cap of 100: not stated on venue site."
  },
  "Lucky Strike Arlington": {
   "previousSummary": "Party/kid-friendly listing; prices on site.",
@@ -996,15 +1034,18 @@
  },
  "Bowl America Woodbridge": {
   "previousSummary": "Birthday promo code FALLBDAY (birthday star bowls free, events by 11/30/26); package prices on site. Bowlero-operated.",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Bowl America Fairfax": {
   "previousSummary": "Birthday promo code FALLBDAY (birthday star bowls free, events by 11/30/26); package prices on site. Bowlero-operated.",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Bowlero Dale City": {
   "previousSummary": "Hosts birthday parties; prices on site.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none | updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Round1 Bowling & Arcade Potomac Mills": {
   "previousSummary": "Birthday/party packages listed on chain site; prices not seen.",
@@ -1025,15 +1066,18 @@
  },
  "Tiny Dancers Alexandria": {
   "previousSummary": "90-min fairy-tale ballet party with costumes and a dance teacher; bring own cake and treats.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none | updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Tiny Dancers Fairfax Mosaic": {
   "previousSummary": "90-min fairy-tale ballet party with costumes and a dance teacher; bring own cake and treats.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none | updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Tiny Dancers Fairfax City": {
   "previousSummary": "90-min fairy-tale ballet party with costumes and a dance teacher; bring own cake and treats.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none | updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "5 Wits Arlington": {
   "previousSummary": "Pizza Package $450 (2 adventures, 12 admissions, 3 pizzas, drinks); The Works $600. ~2 hrs. No outside food. Advises against under 7.",
@@ -1072,12 +1116,14 @@
  },
  "Great Country Farms": {
   "previousSummary": "Farm lists a Birthdays section with a farm birthday party page; packages/prices not read. Market, bakery and play area open daily 9-5 (seasonal).",
-  "reason": ""
+  "reason": "",
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Climb UPton": {
   "previousSummary": "Group Climbs $14.99-$44.99 per person; private party space 3 hrs; 48in min height; bring own cake/pizza. Seasonal, weekends/holidays in fall.",
   "reason": "",
-  "previousPrice": 310
+  "previousPrice": 310,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Potomac Overlook Regional Park": {
   "previousSummary": "$175 per party (Sun 10-1 exclusive use $225). 3 hrs auditorium + ~30 min nature program. Suggested limit 35 people incl. parents.",
@@ -1097,7 +1143,8 @@
  "George Washington Rec Center": {
   "previousSummary": "Pool party $1,081 (12 swimmers, 1 hr party room); party room only $55/hr up to 20 guests; extra swimmers $4.90 youth.",
   "reason": "",
-  "previousPrice": 1081
+  "previousPrice": 1081,
+  "part4": "Removed $1,081 pool party price (unconfirmed, far above sister RECenters). ZIP not added: not confirmed."
  },
  "Franconia RECenter": {
   "previousSummary": "Soft Playroom $150, Pool Party $156 (12 swimmers), Gym Party $189 (up to 25), each with 1 hr party room. No food heating/refrigeration.",
@@ -1119,7 +1166,8 @@
  },
  "Lucky Strike Centreville": {
   "previousSummary": "Listed for birthday and group parties with bowling, arcade. Package prices not seen.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none"
  },
  "SkateQuest Reston": {
   "previousSummary": "Ice rink with a birthday parties page; pricing not published in what was seen, call rink.",
@@ -1138,11 +1186,13 @@
  "Long Branch Nature Center": {
   "previousSummary": "$225 room/amphitheater rental plus 30-min naturalist presentation; hike +$50. Select Saturdays 1-4pm. Request 3 weeks ahead.",
   "reason": "",
-  "previousPrice": 225
+  "previousPrice": 225,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "MoCA Arlington (Museum of Contemporary Art)": {
   "previousSummary": "2-hr party: 1 hr guided art class, 1 hr self-run party. Max 15 kids, 25 people total; 1 adult per 10 kids. Rates by inquiry.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none | updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Jerome Buddie Ford Nature Center": {
   "previousSummary": "$275 resident ($300 non-resident) for 15 kids: 2-hr party, live animals, feeding, naturalist hike; craft +$3/child. 4 weeks notice.",
@@ -1165,7 +1215,8 @@
  },
  "SciGenie Reston": {
   "previousSummary": "Instructor-led experiment party; packages include goody bags and birthday-child T-shirt. Pricing not seen.",
-  "reason": ""
+  "reason": "",
+  "part4": "Audit: parties are mobile. City still Reston; review in Part 5."
  },
  "Vertical Rock Climbing & Fitness Manassas": {
   "previousSummary": "2-hr party: 75 min climbing, 45 min private room; 1:5 staff ratio; outside food allowed. Pricing not seen.",
@@ -1173,7 +1224,8 @@
  },
  "Leesburg Animal Park": {
   "previousSummary": "Private party area, souvenir animal-food bucket, pony rides, animal show, special animal encounter, wagon ride. Pricing not seen.",
-  "reason": ""
+  "reason": "",
+  "part4": "address was 19270 James Monroe Hwy, Leesburg, VA 20175"
  },
  "Temple Hall Farm Regional Park": {
   "previousSummary": "NOVA Parks lists farm party from $250: full-day rental, farm tour, wagon ride; play yard and picnic pavilion.",
@@ -1228,7 +1280,8 @@
  },
  "KiPS Family Gymnastics": {
   "previousSummary": "90-min gym parties on weekend afternoons with gym and party room; bring own food/decor. Premium package adds theme/decorating. Prices not seen.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was none"
  },
  "University Mall Theatres": {
   "previousSummary": "About $175 (2026 per MommyPoppins) for private theater, up to 10 people, popcorn and drink included. Outside food allowed; no birthday candles.",
@@ -1251,7 +1304,8 @@
  "Chinn Aquatics and Fitness Center": {
   "previousSummary": "Hourly rentals: Multi-purpose room $100/hr (76, kitchen), studio $50/hr (30), leisure pool $150/hr (56), pavilion & field $175 flat (40). Plus $100 security and $100",
   "reason": "",
-  "previousPrice": 175
+  "previousPrice": 175,
+  "part4": "updated from audit of venue site, Dec 1 2026 (not independently re-checked)"
  },
  "Sharron Baucom Dale City Recreation Center": {
   "previousSummary": "Pavilion $175 flat (86 people, grills, electricity); rooms $50-100/hr (30-64 guests); kitchen $60; $100 cleaning fee. Parties listed as allowed.",
@@ -1287,7 +1341,8 @@
   "previousSummary": "Music-school parties: Rock City (4-6), Karaoke (6+), Rock Band with studio recording (7+), DJ (10+). Price/size not listed. Party page shows alt phone 703-657-2830.",
   "reason": "",
   "part2c": "Pricing from owner screenshots of each location's bachtorock.com music-parties page, Dec 2 2026. Base price covers up to 12 guests; no maximum stated.",
-  "previousWebsite": "https://www.bachtorock.com/?p=3980"
+  "previousWebsite": "https://www.bachtorock.com/?p=3980",
+  "part4": "phone was 571-520-8874"
  },
  "Bach to Rock Fairfax": {
   "previousSummary": "Music-school parties: Rock City (4-6), Karaoke (6+), Rock Band with studio recording (7+), DJ (10+). Price/size not listed.",
@@ -1306,7 +1361,8 @@
  },
  "Kids First Swim School Chantilly": {
   "previousSummary": "Weekend 2-hour party: 1 hour private pool, 1 hour private party room (bring your own refreshments). Price/size not listed.",
-  "reason": ""
+  "reason": "",
+  "part4": "phone was 703-488-9800; corporate NJ number; the only number the venue site shows"
  },
  "Alamo Drafthouse Ashburn (One Loudoun)": {
   "previousSummary": "Private screening/party requests (kids and teens events listed) via online quote form; pricing not published.",
@@ -1318,7 +1374,8 @@
  },
  "Build-A-Bear Workshop Fair Oaks Mall": {
   "previousSummary": "Build-A-Party packages with a Party Leader for groups of 5+; private before/after-hours parties available. Prices not published on page seen.",
-  "reason": ""
+  "reason": "",
+  "part4": "address was 11750 Fair Oaks Mall, Fairfax, VA 22033"
  },
  "Build-A-Bear Workshop Potomac Mills": {
   "previousSummary": "Build-A-Party packages with a Party Leader for groups of 5+; private before/after-hours parties available. Prices not published on page seen.",
