@@ -22,7 +22,8 @@
  "Foambusters (mobile foam party)": {
   "previousSummary": "$350 for 1 hour per a Facebook post; not verified on any official site",
   "reason": "Price from a Facebook post; not verified on any official site. Listing stays flagged.",
-  "previousPrice": 350
+  "previousPrice": 350,
+  "part2b": "Removed at owner request, Dec 2 2026."
  },
  "Fun Land Fairfax": {
   "previousSummary": "Parties from $95.95 per the venue's Instagram promo; full pricing not published",
@@ -222,7 +223,8 @@
  },
  "Bluemont Local Playground": {
   "previousSummary": "Indoor playground parties listed in a 2026 Arlington party guide; contact for pricing.",
-  "reason": "2026 Arlington party guide. Possible duplicate of \"Bluemont Local\" (Part 5)."
+  "reason": "2026 Arlington party guide. Possible duplicate of \"Bluemont Local\" (Part 5).",
+  "part2b": "Removed at owner request, Dec 2 2026."
  },
  "Escape Room Live Alexandria": {
   "previousSummary": "Listed as a NoVA kids' birthday option (escape rooms); pricing and age minimums not verified.",
@@ -477,7 +479,8 @@
  "Sport Bounce of Loudoun": {
   "previousSummary": "Indoor inflatables (giant slides, basketball hoops). Birthday parties for ages 2-10 per directory listing. Pricing and phone not confirmed.",
   "reason": "Directory listing; pricing and phone not confirmed.",
-  "part2": "Website shows domain-for-sale page; directory/search results inconclusive. Flagged noindex until confirmed."
+  "part2": "Website shows domain-for-sale page; directory/search results inconclusive. Flagged noindex until confirmed.",
+  "part2b": "Removed at owner request, Dec 2 2026."
  },
  "Sportrock Alexandria": {
   "previousSummary": "Climbing party: 90 min instructed climbing + 45 min party room; $400 for 10 climbers, +$38 each (max 12 at Lorton); 6+ at Lorton; full payment at booking.",
@@ -1374,7 +1377,8 @@
  "Tech Time Gaming Lounge": {
   "previousSummary": "65 PC and console stations, 11x22 party room; snacks sold or bring your own. Prices and guest limits not published in sources seen.",
   "reason": "",
-  "part2": "Website shows domain-for-sale page; search results inconclusive. Flagged noindex until confirmed."
+  "part2": "Website shows domain-for-sale page; search results inconclusive. Flagged noindex until confirmed.",
+  "part2b": "Removed at owner request, Dec 2 2026."
  },
  "Kwon's Champion School": {
   "previousSummary": "Taekwondo school; birthday parties listed among its offerings. No packages or prices seen; call for details.",
@@ -1383,5 +1387,8 @@
  "Bluemont Local": {
   "previousSummary": "Indoor playground (opened Nov 2025) with party options; contact for pricing.",
   "reason": "Possible duplicate of \"Bluemont Local Playground\". Website field is a news article; fix in Part 3."
+ },
+ "Bricks and Minifigs Loudoun": {
+  "reason": "Address from Herndon page (\"200 Fort Evans Rd NE, opening, date not announced\"); opening date and party details unconfirmed, so flagged."
  }
 }
