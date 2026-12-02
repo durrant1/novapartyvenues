@@ -43,7 +43,7 @@ const money = (n) => '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US'));
 const typeLabel = (t) => { const p = t.split(' / '); return p.length > 1 ? p.slice(0, -1).join(', ') + ' & ' + p[p.length - 1] : p[0]; };
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 const groupBy = (arr, key) => arr.reduce((m, v) => ((m[v[key]] = m[v[key]] || []).push(v), m), {});
-const rank = (a, b) => (b.m || 0) - (a.m || 0) || a.n.localeCompare(b.n);
+const rank = (a, b) => closedRank(a) - closedRank(b) || (b.m || 0) - (a.m || 0) || a.n.localeCompare(b.n);
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const joinList = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
@@ -56,6 +56,12 @@ const foodText = (v) => ({ Yes: 'Food included in packages', 'Add-on': 'Food ava
 const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only', Fee: 'Outside food allowed for a fee', No: 'No outside food' }[v.k] || 'Not stated');
 const puText = (v) => (v.pu ? ' ' + v.pu : '');
 const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) + puText(v) : 'Not published');
+// Status: st = seasonal | booking | members | closed (missing = open); sd = short detail shown to parents.
+const STATUS_DEFAULT = { seasonal: 'Seasonal', booking: 'Booking opens later', members: 'Members only', closed: 'Closed' };
+const statusText = (v) => (v.st ? v.sd || STATUS_DEFAULT[v.st] || '' : '');
+const closedRank = (v) => (v.st ? 1 : 0);
+// Promotions: pm = text, pe = last day (YYYY-MM-DD). Hidden automatically once pe has passed (at build time and in the browser).
+const promoText = (v) => (v.pm && (!v.pe || v.pe >= TODAY) ? v.pm : '');
 const endStop = (t) => (/[.!?]$/.test(t) ? t : t + '.');
 
 function parseAddr(a) {
@@ -155,7 +161,7 @@ function card(v) {
   const guests = v.mn != null && v.mx != null ? v.mn + '-' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : 'Ask venue';
   const setting = v.s === 'Both' ? 'In & out' : v.s || 'Ask venue';
   return '<article class="card t' + tIdx(v.t) + '">' + favBtn(v.n) +
-    '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + (v.grp ? '<span class="badge multi">Multiple locations</span>' : '') + '</div>' +
+    '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + (v.grp ? '<span class="badge multi">Multiple locations</span>' : '') + (v.st ? '<span class="badge status">' + esc(statusText(v)) + '</span>' : '') + '</div>' +
     '<div class="card-body"><h3><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a></h3>' +
     '<div class="loc">' + esc(cityLine(v)) + '</div>' +
     (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : '') + '</div>' : '<div class="price none">Price not published</div>') +
@@ -204,8 +210,9 @@ function venuePage(v) {
     '<p class="small claimline">' + (v.cl ? 'Venue owner? <a href="' + esc(claimUrl(v)) + '">Update this listing</a>' : 'Own this venue? <a href="' + esc(claimUrl(v)) + '">Claim this listing</a>, free') + '</p></div></aside>';
   const body = bc.html + '\n<div class="vhero t' + tIdx(v.t) + '"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>\n<div class="vhead"><h1>' + esc(v.n) + '</h1>' + favBtn(v.n) + '</div>\n' +
     '<div class="vloc"><span>' + esc(cityLine(v)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + (v.cl ? '<span class="badge claimed">Confirmed by venue</span>' : '') + '</div></div>\n' + flag +
+    (v.st ? '<div class="statusbar ' + esc(v.st) + '"><strong>' + esc(statusText(v)) + '.</strong> ' + esc({ seasonal: 'Check the venue before planning a party.', booking: 'Contact the venue to book.', members: 'Only members can book here.', closed: 'This venue is closed.' }[v.st] || '') + '</div>\n' : '') +
     '<div class="vlayout"><div>\n' + statHtml + '\n' +
-    (v.pn ? '<div class="pricebox"><p><strong>Pricing and details.</strong> ' + esc(endStop(v.pn)) + '</p></div>\n' : '') + locBox(v) +
+    (v.pn ? '<div class="pricebox"><p><strong>Pricing and details.</strong> ' + esc(endStop(v.pn)) + '</p>' + (promoText(v) ? '<p class="promo"><strong>Offer.</strong> ' + esc(endStop(promoText(v))) + '</p>' : '') + '</div>\n' : '') + locBox(v) +
     '<h2>Good to know</h2>\n<dl class="facts">' + facts + '</dl>\n</div>\n' + side + '</div>\n' +
     (sameCity.length ? '<h2>More venues in ' + esc(v.c) + '</h2>\n' + grid(sameCity) + '\n' : '') +
     (sameType.length ? '<h2>Similar venues: ' + esc(typeLabel(v.t)) + '</h2>\n' + grid(sameType) + '\n' : '') +

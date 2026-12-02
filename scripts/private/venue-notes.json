@@ -416,7 +416,8 @@
  },
  "Pump It Up Leesburg": {
   "previousSummary": "Inflatable party venue; directory listing claims 12,000+ parties hosted. Prices not found; open status only from directory listing.",
-  "reason": "Directory listing claims 12,000+ parties hosted; open status only from a directory listing."
+  "reason": "Directory listing claims 12,000+ parties hosted; open status only from a directory listing.",
+  "part2": "Chain page for this location says permanently closed (audit, Dec 1 2026). Removed."
  },
  "Rippon Lodge Historic Site": {
   "previousSummary": "County-owned 1747 house; lawns and gardens rentable for outdoor events (2017 article, fees not listed). Contact Historic Preservation for kids party suitability.",
@@ -442,7 +443,8 @@
  },
  "Shadowland Laser Adventures Alexandria": {
   "previousSummary": "Laser tag + glow mini golf + arcade parties; from $25/person (NoVA Magazine, 2022). Chantilly location has closed.",
-  "reason": "Dropped $25/person (NoVA Magazine, 2022). Chantilly location has closed."
+  "reason": "Dropped $25/person (NoVA Magazine, 2022). Chantilly location has closed.",
+  "part2": "Virginia Business (Mar 28 2025) reports the 5508 Franconia Rd arena was sold Feb 19 2025 and FFXnow reports a preschool will replace it. Removed."
  },
  "Sky Zone Dulles Town Center": {
   "previousSummary": "Opened Feb 2026 at Dulles Town Center. Chain-wide party packages (jump time + party room + pizza); local pricing not verified.",
@@ -469,11 +471,13 @@
  "Splashdown Waterpark at Ben Lomond Park": {
   "previousSummary": "Seasonal; closed until summer 2027. Pavilions: small (25) from $125 weekday, medium (75) $215, large (200) $330 (2021 brochure; confirm); admission extra. Birthday",
   "reason": "Dropped $125/$215/$330 (2021 brochure). Original text cut off at \"Birthday\".",
-  "previousPrice": 125
+  "previousPrice": 125,
+  "part2": "Closed until summer 2027."
  },
  "Sport Bounce of Loudoun": {
   "previousSummary": "Indoor inflatables (giant slides, basketball hoops). Birthday parties for ages 2-10 per directory listing. Pricing and phone not confirmed.",
-  "reason": "Directory listing; pricing and phone not confirmed."
+  "reason": "Directory listing; pricing and phone not confirmed.",
+  "part2": "Website shows domain-for-sale page; directory/search results inconclusive. Flagged noindex until confirmed."
  },
  "Sportrock Alexandria": {
   "previousSummary": "Climbing party: 90 min instructed climbing + 45 min party room; $400 for 10 climbers, +$38 each (max 12 at Lorton); 6+ at Lorton; full payment at booking.",
@@ -567,7 +571,8 @@
  },
  "American Girl (Tysons Corner Center)": {
   "previousSummary": "Store relocated Jan 2026; new store has no tea room/bistro; call 877-247-5223 re parties",
-  "reason": ""
+  "reason": "",
+  "part2": "Moved from Tea / Spa: new store has no tea room or bistro. Still flagged (fl)."
  },
  "AR Workshop Alexandria": {
   "previousSummary": "Party pricing not published",
@@ -650,12 +655,14 @@
  "Fox Mill Woods Swim & Tennis Club": {
   "previousSummary": "Members only; pavilion $150 in season, $100 off-season; 20 swimmers included",
   "reason": "",
-  "previousPrice": 100
+  "previousPrice": 100,
+  "part2": "Members-only club."
  },
  "Frying Pan Farm Park": {
   "previousSummary": "Farmyard packages $300-$400; 2026 full, 2027 reservations open Jan. 4, 2027",
   "reason": "",
-  "previousPrice": 300
+  "previousPrice": 300,
+  "part2": "2026 full; 2027 reservations open Jan 4, 2027."
  },
  "Goldfish Swim School Reston": {
   "previousSummary": "2-hour private pool party; Reston pricing not published",
@@ -705,7 +712,8 @@
  "Lake Newport Pool (Reston Association)": {
   "previousSummary": "$250 member / $500 non-resident; 2026 bookings closed, reopens 2027",
   "reason": "",
-  "previousPrice": 250
+  "previousPrice": 250,
+  "part2": "2026 bookings closed; exact 2027 open date not known."
  },
  "Launch Trampoline Park Herndon": {
   "previousSummary": "Laser Tag pkg $394 for 10 guests (4 pkgs to $689); extra guests $25-$31; private room +$165",
@@ -819,7 +827,8 @@
  },
  "The Toy Chest (Falls Church)": {
   "previousSummary": "No such business found; may be The Toy Nest in Falls Church",
-  "reason": ""
+  "reason": "",
+  "part2": "Summary said no such business was found; unconfirmed, removed."
  },
  "Trailside Park (Herndon)": {
   "previousSummary": "Shelter $60 resident / $85 non-resident, max 5 hrs, grill and electricity; $20 deposit",
@@ -846,7 +855,8 @@
  "The WaterMine": {
   "previousSummary": "Rental areas $110-$280 plus per-guest admission; closed until spring 2027",
   "reason": "",
-  "previousPrice": 110
+  "previousPrice": 110,
+  "part2": "Closed until spring 2027."
  },
  "Wonder Childhood Discovery": {
   "previousSummary": "$350-$925 for ages 1-6; separate preteen packages",
@@ -1363,7 +1373,8 @@
  },
  "Tech Time Gaming Lounge": {
   "previousSummary": "65 PC and console stations, 11x22 party room; snacks sold or bring your own. Prices and guest limits not published in sources seen.",
-  "reason": ""
+  "reason": "",
+  "part2": "Website shows domain-for-sale page; search results inconclusive. Flagged noindex until confirmed."
  },
  "Kwon's Champion School": {
   "previousSummary": "Taekwondo school; birthday parties listed among its offerings. No packages or prices seen; call for details.",
