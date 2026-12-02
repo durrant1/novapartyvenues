@@ -196,7 +196,7 @@ function venuePage(v) {
   const body = bc.html + '\n<div class="vhero t' + tIdx(v.t) + '"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>\n<div class="vhead"><h1>' + esc(v.n) + '</h1>' + favBtn(v.n) + '</div>\n' +
     '<div class="vloc"><span>' + esc(cityLine(v)) + '</span>' + (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : '') + '</div></div>\n' + flag +
     '<div class="vlayout"><div>\n' + statHtml + '\n' +
-    (v.pn ? '<div class="pricebox"><p><strong>Pricing and details.</strong> ' + esc(v.pn) + '.</p></div>\n' : '') + locBox(v) +
+    (v.pn ? '<div class="pricebox"><p><strong>Pricing and details.</strong> ' + esc(endStop(v.pn)) + '</p></div>\n' : '') + locBox(v) +
     '<h2>Good to know</h2>\n<dl class="facts">' + facts + '</dl>\n</div>\n' + side + '</div>\n' +
     (sameCity.length ? '<h2>More venues in ' + esc(v.c) + '</h2>\n' + grid(sameCity) + '\n' : '') +
     (sameType.length ? '<h2>Similar venues: ' + esc(typeLabel(v.t)) + '</h2>\n' + grid(sameType) + '\n' : '') +
