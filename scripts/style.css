@@ -322,3 +322,40 @@ a.badge.rec:hover, a.badge.rec:focus-visible { text-decoration: underline; }
 .countnote { margin: 4px 0 12px; color: var(--muted); font-size: .92rem; }
 .countnote[hidden], .showmore[hidden] { display: none; }
 .showmore { display: flex; justify-content: center; padding: 22px 0 8px; }
+
+/* Part 7: cards without the color band, venue page sections, mobile filter sheet */
+.card { border-top: 4px solid var(--tc, var(--line)); }
+.card-top { background: none; color: inherit; min-height: 0; padding: 14px 54px 0 16px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; overflow: visible; }
+.card-top::after { display: none; }
+.card-type { background: var(--soft); max-width: 100%; }
+.priceline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.priceline .price { font-size: 1.25rem; }
+.priceline span { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.price.muted { font-family: var(--body); font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.stats.compact { grid-template-columns: repeat(auto-fit, minmax(120px, max-content)); gap: 10px; margin: 14px 0; }
+.stats.compact .stat { padding: 10px 16px; border-radius: 16px; }
+.stats.compact .stat b { font-size: 1.05rem; }
+.vsec { margin: 0 0 22px; }
+.vsec h2 { margin: 0 0 8px; }
+.vlead { font-size: 1.08rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+.priceline-lg { margin: 0; font-family: var(--head); font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+.priceline-lg small, .priceline-lg span { font-family: var(--body); font-size: .95rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.vmap { display: block; width: 100%; height: 280px; border: 0; border-radius: 20px; margin-top: 12px; background: var(--soft); }
+.gtk { margin-top: 18px; }
+.mbar, .sheet-head, .sheet-bg { display: none; }
+@media (max-width: 640px) {
+  .mbar { display: flex; gap: 8px; position: sticky; top: 0; z-index: 40; margin: -56px -16px 12px; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .mbar input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; font: inherit; background: var(--card); }
+  .mbar .btn { height: 46px; white-space: nowrap; }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; margin: 0; z-index: 70; max-height: 88vh; overflow-y: auto; border-radius: 24px 24px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .25s var(--ease), visibility 0s .25s; }
+  .panel.open { transform: none; visibility: visible; transition: transform .25s var(--ease); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: sticky; top: -18px; background: var(--card); padding: 4px 0 8px; z-index: 3; }
+  .sheet-bg { position: fixed; inset: 0; z-index: 60; background: rgba(20, 22, 31, .5); }
+  .sheet-bg:not([hidden]) { display: block; }
+  .panel .qfield { display: none; }
+  .panel .ms-panel { position: static; width: auto; max-width: none; max-height: 260px; box-shadow: none; margin-top: 6px; }
+  .more[hidden] { display: none; }
+  .morebtn { display: inline-flex; }
+  body.sheet-open { overflow: hidden; }
+}
+@media (max-width: 640px) { .hero { padding: 26px 0 72px; } .hero p { font-size: 1rem; } }

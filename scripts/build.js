@@ -46,6 +46,7 @@ const typeLabel = (t) => { const p = t.split(' / '); return p.length > 1 ? p.sli
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 const groupBy = (arr, key) => arr.reduce((m, v) => ((m[v[key]] = m[v[key]] || []).push(v), m), {});
 const rank = (a, b) => closedRank(a) - closedRank(b) || (b.m || 0) - (a.m || 0) || a.n.localeCompare(b.n);
+const host = (w) => { try { return new URL(w).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const joinList = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
@@ -136,7 +137,7 @@ function footer(venue) {
     '<div><h2>Browse by venue type</h2><ul>' + tl + '</ul></div>\n' +
     (CONTACT ? '<p class="claim wide"><strong>Own a party venue?</strong> <a href="' + esc(claimUrl(venue)) + '">Claim or update your listing</a>, free.</p>\n' : '') +
     '<p class="wide foot-links"><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a></p>\n' +
-    '<p class="wide">Prices and policies are gathered from each venue\'s own website or official parks page, and can change. "Starting price" is the lowest total package price we found, not a quote. Always confirm details, availability and current pricing with the venue before booking. See <a href="/about/#recommendations">how recommendations are counted</a>.</p>\n' +
+    '<p class="wide">Details come from each venue\'s own website or official parks page. "From" prices are the lowest package price we found, not a quote. Confirm availability and pricing with the venue before you book. See <a href="/about/#recommendations">how recommendations are counted</a>.</p>\n' +
     '</div></footer>';
 }
 
@@ -171,14 +172,13 @@ function itemList(list) {
 }
 
 function card(v) {
-  const specList = [[guestVal(v), 'Guests'], [v.age ? dash(v.age) : '', 'Ages'], [settingVal(v), 'Setting']].filter((r) => r[0]);
-  const specs = specList.length ? '<div class="specs" style="grid-template-columns:repeat(' + specList.length + ',1fr)">' + specList.map((r) => '<div><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' : '';
+  const facts = [guestVal(v) ? guestVal(v) + ' guests' : '', v.age ? (v.age === 'All ages' ? 'All ages' : 'Ages ' + dash(v.age)) : '', settingVal(v)].filter(Boolean);
+  const priceLine = '<div class="priceline">' + (v.pr != null ? '<b class="price">From ' + money(v.pr) + (puText(v) ? ' <small>' + esc(puText(v).trim()) + '</small>' : '') + '</b>' : '<b class="price muted">Call for price</b>') + facts.map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>';
   return '<article class="card t' + tIdx(v.t) + '">' + favBtn(v.n) +
     '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + recBadge(v) + (v.grp ? '<span class="badge multi">Multiple locations</span>' : '') + (v.st ? '<span class="badge status">' + esc(statusText(v)) + '</span>' : '') + '</div>' +
     '<div class="card-body"><h3><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a></h3>' +
-    '<div class="loc">' + esc(cityLine(v)) + '</div>' +
-    (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (puText(v) ? ' <small>' + esc(puText(v).trim()) + '</small>' : '') + '</div>' : '') +
-    specs + (quietLine(v) ? '<p class="quiet">' + quietLine(v) + '</p>' : '') +
+    '<div class="loc">' + esc(cityLine(v)) + '</div>' + priceLine +
+    (quietLine(v) && (guestVal(v) || v.age) ? '<p class="quiet">' + quietLine(v) + '</p>' : '') +
     (v.pn ? '<p class="note">' + esc(v.pn) + '</p>' : '') + '</div></article>';
 }
 const grid = (list) => '<div class="grid">' + list.map(card).join('\n') + '</div>';
@@ -191,7 +191,7 @@ function locBox(v) {
   const extra = v.ol || [];
   if (!sibs.length && !extra.length) return '';
   const total = 1 + sibs.length + extra.length;
-  let h = '<div class="locbox"><h2>' + esc(v.grp) + ' has multiple locations</h2><p>This listing is for the <strong>' + esc(v.c) + '</strong> location. Details, pricing and party rules can differ between locations, so check the one you plan to book.</p>';
+  let h = '<div class="locbox"><h2>' + esc(v.grp) + ' has multiple locations</h2><p>This listing is for the <strong>' + esc(v.c) + '</strong> location. Prices and party rules can differ by location.</p>';
   if (sibs.length) h += '<p class="lochead">Other locations on this site</p><ul>' + sibs.map((x) => '<li><a href="' + venueUrl(x) + '">' + esc(x.n) + '</a> <span>' + esc(cityLine(x)) + '</span></li>').join('') + '</ul>';
   if (extra.length) h += '<p class="lochead">Also at</p><ul>' + extra.map((x) => '<li>' + esc((/,/.test(x.c) ? x.c : x.c + ', VA') + (x.a ? ' \u2013 ' + x.a : '')) + '</li>').join('') + '</ul>';
   return h + '</div>\n';
@@ -207,25 +207,36 @@ function venuePage(v) {
   trail.push({ name: v.n, url: venueUrl(v) });
   const bc = crumbs(trail);
 
-  const stats = [[v.pr != null ? money(v.pr) + puText(v) : '', 'Starting price'], [guestVal(v), 'Guests'], [v.age ? dash(v.age) : '', 'Ages'], [settingVal(v), 'Setting']].filter((r) => r[0]);
-  const statHtml = (stats.length ? '<div class="stats">' + stats.map((r) => '<div class="stat"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' : '') + (quietLine(v) ? '<p class="quiet">' + quietLine(v) + '</p>' : '');
-  let facts = (foodText(v) ? '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd>' : '') + (cateringText(v) ? '<dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>' : '');
-  if (v.a) facts += '<dt>Address</dt><dd>' + esc(v.a) + '</dd>';
-  if (v.p) facts += '<dt>Phone</dt><dd><a href="tel:' + esc(v.p.replace(/[^0-9+]/g, '')) + '">' + esc(v.p) + '</a></dd>';
+  // Known facts only, in one compact row. Unknowns appear once, quietly, at the end.
+  const stats = [[guestVal(v), 'Guests'], [v.age ? dash(v.age) : '', 'Ages'], [settingVal(v), 'Setting']].filter((r) => r[0]);
+  const statHtml = stats.length ? '<div class="stats compact">' + stats.map((r) => '<div class="stat"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>').join('') + '</div>' : '';
+  const unknown = [v.pr == null ? 'price' : '', !guestVal(v) ? 'group size' : '', !v.age ? 'ages' : ''].filter(Boolean);
+  const goodToKnow = unknown.length ? '<p class="quiet gtk"><strong>Good to know.</strong> This venue has not published ' + joinList(unknown) + '. Call to confirm.</p>' : '';
+  const foodRows = (foodText(v) ? '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd>' : '') + (cateringText(v) ? '<dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>' : '');
+  let where = '';
+  if (v.a) where += '<dt>Address</dt><dd>' + esc(v.a) + '</dd>';
+  if (v.p) where += '<dt>Phone</dt><dd><a href="tel:' + esc(v.p.replace(/[^0-9+]/g, '')) + '">' + esc(v.p) + '</a></dd>';
 
   const flag = v.fl ? '<p class="notice">Some details for this listing are unconfirmed. Please contact the venue directly before planning around it.</p>' : '';
   const side = '<aside class="side"><div class="side-card"><h2>Plan your party</h2>' +
     (v.w ? '<a class="btn primary block" href="' + esc(v.w) + '" target="_blank" rel="noopener nofollow">Visit venue website</a>' : '') +
     (v.p ? '<a class="btn block" href="tel:' + esc(v.p.replace(/[^0-9+]/g, '')) + '">Call ' + esc(v.p) + '</a>' : '') +
     (v.a ? '<a class="btn block" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(v.a) + '" target="_blank" rel="noopener">Get directions</a>' : '') +
-    '<p class="small">' + (v.cl ? 'Details updated by the venue on ' + claimDate(v) + '. ' : '') + (datesLine(v) ? esc(datesLine(v)) + '. ' : '') + 'Prices and policies change, so confirm with the venue before booking.</p>' +
+    '<p class="small">' + (v.cl ? 'Details updated by the venue on ' + claimDate(v) + '. ' : '') + 'Confirm prices with the venue before you book.</p>' +
     '<p class="small claimline">' + (v.cl ? 'Venue owner? <a href="' + esc(claimUrl(v)) + '">Update this listing</a>' : 'Own this venue? <a href="' + esc(claimUrl(v)) + '">Claim this listing</a>, free') + '</p></div></aside>';
+  const priceSec = v.pr != null || promoText(v) ?
+    '<section class="vsec"><h2>Price</h2>' + (v.pr != null ? '<p class="priceline-lg"><small>From</small> <b>' + money(v.pr) + '</b>' + (puText(v) ? ' <span>' + esc(puText(v).replace(/^ \u00b7 /, '').trim()) + '</span>' : '') + '</p>' : '') +
+    (promoText(v) ? '<p class="promo"><strong>Offer.</strong> ' + esc(endStop(promoText(v))) + '</p>' : '') + '</section>\n' : '';
+  const sourceSec = v.w ? '<section class="vsec"><h2>Source</h2><p>Details come from <a href="' + esc(v.w) + '" target="_blank" rel="noopener nofollow">' + esc(host(v.w)) + '</a>.' + (v.ck && whenText(v.ck) ? ' Checked ' + whenText(v.ck) + '.' : '') + (v.ps ? ' Prices from ' + esc(v.ps) + '.' : '') + '</p></section>\n' : '';
   const body = bc.html + '\n<div class="vhero t' + tIdx(v.t) + '"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>\n<div class="vhead"><h1>' + esc(v.n) + '</h1>' + favBtn(v.n) + '</div>\n' +
     '<div class="vloc"><span>' + esc(cityLine(v)) + '</span>' + recBadge(v) + (v.cl ? '<span class="badge claimed">Confirmed by venue</span>' : '') + '</div></div>\n' + flag +
     (v.st ? '<div class="statusbar ' + esc(v.st) + '"><strong>' + esc(statusText(v)) + '.</strong> ' + esc({ seasonal: 'Check the venue before planning a party.', booking: 'Contact the venue to book.', members: 'Only members can book here.', closed: 'This venue is closed.' }[v.st] || '') + '</div>\n' : '') +
-    '<div class="vlayout"><div>\n' + statHtml + '\n' +
-    (v.pn ? '<div class="pricebox"><p><strong>Pricing and details.</strong> ' + esc(endStop(v.pn)) + '</p>' + (promoText(v) ? '<p class="promo"><strong>Offer.</strong> ' + esc(endStop(promoText(v))) + '</p>' : '') + '</div>\n' : '') + locBox(v) +
-    '<h2>Good to know</h2>\n<dl class="facts">' + facts + '</dl>\n</div>\n' + side + '</div>\n' +
+    '<div class="vlayout"><div>\n' +
+    (v.pn ? '<section class="vsec"><h2>What’s included</h2><p class="vlead">' + esc(endStop(v.pn)) + '</p></section>\n' : '') + statHtml + '\n' + priceSec +
+    (foodRows ? '<section class="vsec"><h2>Food rules</h2><dl class="facts">' + foodRows + '</dl></section>\n' : '') + locBox(v) +
+    (v.a || v.p ? '<section class="vsec"><h2>Getting there</h2><dl class="facts">' + where + '</dl>' +
+      (v.a ? '<iframe class="vmap" title="Map showing ' + esc(v.n) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(v.a) + '&amp;output=embed"></iframe>' : '') + '</section>\n' : '') +
+    sourceSec + goodToKnow + '\n</div>\n' + side + '</div>\n' +
     (sameCity.length ? '<h2>More venues in ' + esc(v.c) + '</h2>\n' + grid(sameCity) + '\n' : '') +
     (sameType.length ? '<h2>Similar venues: ' + esc(typeLabel(v.t)) + '</h2>\n' + grid(sameType) + '\n' : '') +
     '<p><a href="/">Search and filter all venues</a></p>';
@@ -249,23 +260,27 @@ function venuePage(v) {
 for (const v of ALL) write('venues/' + v.slug + '/index.html', venuePage(v));
 
 /* ---------- city + type pages ---------- */
-function settingSentence(list) {
-  const n = (s) => list.filter((v) => v.s === s).length;
-  const parts = [];
-  if (n('Indoor')) parts.push(n('Indoor') + ' indoor');
-  if (n('Outdoor')) parts.push(n('Outdoor') + ' outdoor');
-  if (n('Both')) parts.push(n('Both') + ' offering both');
-  return parts.length ? 'By setting, ' + joinList(parts) + '.' : '';
-}
-function priceSentence(list) {
-  const p = list.filter((v) => v.pr != null && !v.pu).map((v) => v.pr);
-  return p.length >= 2 ? 'Published starting prices range from ' + money(Math.min(...p)) + ' to ' + money(Math.max(...p)) + ' (' + p.length + ' of ' + list.length + ' venues list one).' : '';
-}
 function topCounts(list, key, fmt, k) {
   const m = list.reduce((a, v) => ((a[v[key]] = (a[v[key]] || 0) + 1), a), {});
   return Object.keys(m).sort((a, b) => m[b] - m[a] || a.localeCompare(b)).slice(0, k).map((x) => fmt(x) + ' (' + m[x] + ')');
 }
-
+// Intros: plain descriptions only, because nothing more is confirmed yet. Each carries a hidden REVIEW marker.
+// To replace one, add the city or type name to INTRO with Lynn's own text; the marker disappears for that page.
+const REVIEW = '<!-- REVIEW: plain description only. Replace with confirmed local advice (booking lead times, accessibility, reservation rules) once checked on the official page. -->';
+const INTRO = {};
+const TYPE_INTRO = {
+  'Nature / Park / Pavilion': 'Park shelters, pavilions and nature centers you can reserve for a birthday party, with rental fees and capacity where the park publishes them.',
+  'Indoor Play / Trampoline / Arcade': 'Trampoline parks, indoor playgrounds and arcades that host birthday parties, with package prices and age limits where the venue publishes them.',
+  'Creative / Craft / Art': 'Art studios, craft rooms and build-your-own venues that host birthday parties, with prices, ages and group sizes where published.',
+  'Community / Rental Hall': 'Halls and community rooms you can rent for a birthday party. You bring the food and decorations unless the listing says otherwise.',
+  'Pool / Rec Center': 'Pools and recreation centers with birthday party rooms, listed with party prices, guest limits and ages where published.',
+  'Bowling / Golf / Skating': 'Bowling alleys, mini golf courses and skating rinks that host birthday parties, with package prices and party sizes where published.',
+  'Farm / Zoo / Animal': 'Farms, zoos and animal venues that host birthday parties, with prices, ages and group sizes where published.',
+  'Tea / Spa': 'Tea party and spa venues for birthday parties, with prices, ages and group sizes where published.',
+  'Active / Sports / Climbing / Ninja': 'Climbing gyms, gymnastics, martial arts and ninja venues that host birthday parties, with prices, ages and group sizes where published.',
+  'Museum / Educational': 'Museums and science venues that host birthday parties, with prices, ages and group sizes where published.',
+  'Entertainment / Mobile Party Service': 'Theaters, game venues and party services for birthday parties, including some that come to you.'
+};
 const pick = (opts, max) => opts.find((t) => t.length <= max) || opts[opts.length - 1];
 // Hand-written descriptions for type pages (kept under 150 characters). {n} is the venue count.
 const TYPE_META = {
@@ -283,13 +298,14 @@ const TYPE_META = {
 };
 function cityPage(c) {
   const list = byCity[c].slice().sort(rank);
-  const intro = 'We’ve researched ' + plural(list.length, 'place') + ' to host a child’s birthday party in ' + c + ', Virginia. ' +
-    'The most common types are ' + joinList(topCounts(list, 't', typeLabel, 3)) + '. ' + priceSentence(list) + ' ' + settingSentence(list);
+  const tops2 = joinList(topCounts(list, 't', (x) => typeLabel(x).toLowerCase(), 2).map((x) => x.replace(/ \(\d+\)$/, '')));
+  const intro = INTRO[c] || 'Kids’ birthday party venues in ' + c + ', Virginia, from ' + tops2 + ', with the starting price, group size, ages and food rules for each.';
+  const review = INTRO[c] ? '' : REVIEW;
   const bc = crumbs([{ name: 'Home', url: '/' }, { name: c, url: cityUrl(c) }]);
   const others = cities.filter((x) => x !== c).map((x) => '<li><a href="' + cityUrl(x) + '">' + esc(x) + '</a></li>').join('');
-  const body = bc.html + '\n<div class="phero"><h1>Kids’ Birthday Party Venues in ' + esc(c) + ', VA</h1>\n<p class="lead">' + esc(intro.replace(/\s+/g, ' ').trim()) + '</p></div>\n' +
+  const body = bc.html + '\n<div class="phero"><h1>Kids’ Birthday Party Venues in ' + esc(c) + ', VA</h1>\n' + review + '<p class="lead">' + esc(intro.replace(/\s+/g, ' ').trim()) + '</p></div>\n' +
     '<p><a href="/">Use the search page to filter by price, guest count, age and food policy.</a></p>\n' +
-    '<h2>' + plural(list.length, 'venue') + ' in ' + esc(c) + '</h2>\n' + grid(list) + '\n<h2>Other cities</h2>\n<ul class="linklist">' + others + '</ul>';
+    '<h2>Venues in ' + esc(c) + '</h2>\n' + grid(list) + '\n<h2>Other cities</h2>\n<ul class="linklist">' + others + '</ul>';
   const base = 'Kids’ Birthday Party Venues in ' + c + ', VA';
   const tops = joinList(topCounts(list, 't', (x) => typeLabel(x).toLowerCase(), 2).map((x) => x.replace(/ \(\d+\)$/, '')));
   const prices = list.filter((v) => v.pr != null && !v.pu).map((v) => v.pr);
@@ -301,13 +317,13 @@ function cityPage(c) {
 function typePage(t) {
   const list = byType[t].slice().sort(rank);
   const label = typeLabel(t);
-  const intro = 'We’ve researched ' + plural(list.length, 'option') + ' in this category across Northern Virginia. ' +
-    'Most are in ' + joinList(topCounts(list.filter((v) => v.c !== 'Unknown' && v.c !== 'Mobile'), 'c', (x) => x, 3)) + '. ' + priceSentence(list) + ' ' + settingSentence(list);
+  const intro = INTRO[t] || TYPE_INTRO[t] || label + ' venues for kids’ birthday parties in Northern Virginia, with the starting price, group size, ages and food rules for each.';
+  const review = INTRO[t] ? '' : REVIEW;
   const bc = crumbs([{ name: 'Home', url: '/' }, { name: label, url: typeUrl(t) }]);
   const others = types.filter((x) => x !== t).map((x) => '<li><a href="' + typeUrl(x) + '">' + esc(typeLabel(x)) + '</a></li>').join('');
-  const body = bc.html + '\n<div class="phero"><h1>' + esc(label) + ': Kids’ Birthday Party Venues in Northern Virginia</h1>\n<p class="lead">' + esc(intro.replace(/\s+/g, ' ').trim()) + '</p></div>\n' +
+  const body = bc.html + '\n<div class="phero"><h1>' + esc(label) + ': Kids’ Birthday Party Venues in Northern Virginia</h1>\n' + review + '<p class="lead">' + esc(intro.replace(/\s+/g, ' ').trim()) + '</p></div>\n' +
     '<p><a href="/">Use the search page to filter by city, price, guest count and age.</a></p>\n' +
-    '<h2>' + plural(list.length, 'venue') + '</h2>\n' + grid(list) + '\n<h2>Other venue types</h2>\n<ul class="linklist">' + others + '</ul>';
+    '<h2>Venues</h2>\n' + grid(list) + '\n<h2>Other venue types</h2>\n<ul class="linklist">' + others + '</ul>';
   return layout({ title: pick([label + ' Birthday Party Venues in Northern Virginia', label + ' Birthday Parties in Northern Virginia', label + ' Birthday Parties'], 68),
     desc: (TYPE_META[t] || '{n} ' + label.toLowerCase() + ' venues for kids’ birthday parties in Northern Virginia.').replace('{n}', list.length),
     path: typeUrl(t), body, jsonld: [bc.ld, itemList(list)] });
@@ -322,9 +338,9 @@ for (const t of types) write('types/' + slugify(t) + '/index.html', typePage(t))
   const names = Object.keys(groups).sort((a, b) => (a === 'Other') - (b === 'Other') || a.localeCompare(b));
   const sections = names.map((g) => '<h2>' + esc(g) + ' (' + groups[g].length + ')</h2>\n<ul class="plain">' +
     groups[g].sort((a, b) => a.n.localeCompare(b.n)).map((v) => '<li><a href="' + venueUrl(v) + '">' + esc(v.n) + '</a> <span class="meta">' + esc(typeLabel(v.t)) + (v.pr != null ? ' &middot; from ' + money(v.pr) + esc(puText(v)) : '') + '</span></li>').join('') + '</ul>').join('\n');
-  const body = bc.html + '\n<div class="phero"><h1>All Kids’ Birthday Party Venues in Northern Virginia</h1>\n<p class="lead">' + plural(LIVE.length, 'venue') + ', grouped by city. <a href="/">Search and filter instead.</a></p></div>\n' + sections;
+  const body = bc.html + '\n<div class="phero"><h1>All Kids’ Birthday Party Venues in Northern Virginia</h1>\n<p class="lead">Every venue on the site, grouped by city. <a href="/">Search and filter instead.</a></p></div>\n' + sections;
   write('venues/index.html', layout({ title: pick(['All Kids’ Birthday Party Venues in Northern Virginia | ' + BRAND, 'All Kids’ Birthday Party Venues in Northern Virginia'], 68),
-    desc: clip('Browse all ' + LIVE.length + ' researched kids’ birthday party venues in Northern Virginia, grouped by city.', 155), path: '/venues/', body, jsonld: [bc.ld] }));
+    desc: 'Every kids’ birthday party venue on NoVA Party Venues, grouped by city.', path: '/venues/', body, jsonld: [bc.ld] }));
 })();
 
 /* ---------- trust pages ---------- */
@@ -351,7 +367,7 @@ write('assets/style.css', fs.readFileSync(path.join(__dirname, 'style.css'), 'ut
 const slugMap = {};
 for (const v of LIVE) slugMap[v.n] = v.slug;
 // Listing ID -> website domain, read by the claims sheet (IMPORTDATA) to check claimant email domains.
-const host = (w) => { try { return new URL(w).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+
 write('assets/venue-domains.csv', 'listing,venue,domain\n' + ALL.map((v) => [v.slug, v.n, host(v.w || '')].map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n') + '\n');
 // Website-link check: a venue's Website must be the venue's own site, not a directory, magazine, map, staff page or staging host.
 const BAD_HOST = /(^|\.)(macaronikid|mommypoppins|mapquest|yelp|facebook|instagram|tripadvisor|groupon|punchbowl|patch|active|teambuilding|enrichment|kidpass|northernvirginiamag|arlingtonmagazine|alxnow|ffxnow|dullesmoms|washingtonfamily|familydaysout|aarp|roadtrippers|wanderlog|recommended|placefull)\.(com|kids|app|org)$|salesforce\.com$|commercecloud|(^|\.)(staging|stage|dev|test|qa)\./i;
