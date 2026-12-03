@@ -305,3 +305,20 @@ ul.plain li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside
 .statusbar.closed { border-color: var(--warn-ink); }
 .pricebox .promo { margin-top: 6px; }
 .quiet { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+
+/* Part 6: trust pages, 404 search, footer links, linked badge */
+.prose { max-width: 62ch; }
+.prose p, .prose li { line-height: 1.65; }
+.prose h2 { margin-top: 1.6em; }
+.nf-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 18px 0 26px; max-width: 520px; }
+.nf-search label { flex-basis: 100%; font-weight: 700; font-size: .9rem; }
+.nf-search input { flex: 1 1 220px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
+.site-foot .foot-links a { margin-right: 18px; color: inherit; font-weight: 700; }
+a.badge.rec { text-decoration: none; }
+a.badge.rec:hover, a.badge.rec:focus-visible { text-decoration: underline; }
+.ms-find { width: 100%; box-sizing: border-box; min-height: 40px; margin: 0 0 6px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; }
+.ms-grp { padding: 10px 10px 4px; font-weight: 700; font-size: .78rem; color: var(--muted); }
+.ms-panel label[hidden], .ms-grp[hidden] { display: none; }
+.countnote { margin: 4px 0 12px; color: var(--muted); font-size: .92rem; }
+.countnote[hidden], .showmore[hidden] { display: none; }
+.showmore { display: flex; justify-content: center; padding: 22px 0 8px; }

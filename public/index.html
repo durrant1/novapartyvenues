@@ -54,7 +54,10 @@
       <div class="field"><span class="lbl" id="food-l">Food</span><div class="ms" id="food"></div></div>
       <div class="field"><span class="lbl" id="catering-l">Outside food</span><div class="ms" id="catering"></div>
         <div class="hint">Only about a third of venues state a policy.</div></div>
+      <div class="field"><span class="lbl" id="ptype-l">Price covers</span><div class="ms" id="ptype"></div></div>
       <label class="check"><input type="checkbox" id="pricedOnly"> Only show venues with a listed price</label>
+      <label class="check"><input type="checkbox" id="confirmedOnly"> Only show venues that confirm the guest count or age I entered</label>
+      <label class="check"><input type="checkbox" id="mobileOnly"> Only show venues that come to you</label>
     </div>
   </form>
 
@@ -72,7 +75,7 @@
         </div>
         <label class="sort">Sort by
           <select id="sort">
-            <option value="rec">Most recommended</option>
+            <option value="rec">Best match</option>
             <option value="name">Name (A to Z)</option>
             <option value="priceAsc">Price, low to high</option>
             <option value="capDesc">Largest parties first</option>
@@ -80,8 +83,9 @@
         </label>
       </div>
     </div>
+    <p class="countnote" id="countnote" aria-live="polite"></p>
     <div class="rwrap" id="rwrap" data-view="list">
-      <div class="rlist"><div class="grid" id="results"></div></div>
+      <div class="rlist"><div class="grid" id="results"></div><div class="showmore" id="showmore" hidden><button class="btn" id="showMoreBtn" type="button"></button></div></div>
       <aside class="rmap" id="mapbox" aria-label="Map of venues"><div id="map"></div><label class="mapsearch"><input type="checkbox" id="mapSearch"> Search as I move the map</label><p class="mapnote" id="mapnote" aria-live="polite"></p></aside>
     </div>
   </main>
@@ -90,10 +94,11 @@
 <!-- BROWSE:START -->
 <footer class="site-foot"><div class="foot-in">
 <div class="foot-brand wide"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#f45b0b" d="M16 1C8.3 1 2 7.2 2 14.8c0 9.6 11.2 21.2 13 23 .6.6 1.4.6 2 0 1.8-1.8 13-13.4 13-23C30 7.2 23.7 1 16 1z"/><g stroke="#f45b0b" stroke-width=".35" stroke-linejoin="round"><polygon fill="#8fb5b4" points="14.26,24.65 14.28,24.65 14.32,24.65 14.40,24.65 13.35,24.38 12.34,23.98 11.38,23.46 11.17,23.46 11.04,23.46 11.00,23.46 12.04,23.98 13.13,24.38 14.26,24.65"/><polygon fill="#8fb5b4" points="14.40,24.65 14.50,24.65 14.62,24.65 14.77,24.65 13.97,24.38 13.20,23.98 12.46,23.46 12.03,23.46 11.67,23.46 11.38,23.46 12.34,23.98 13.35,24.38 14.40,24.65"/><polygon fill="#8fb5b4" points="14.77,24.65 14.94,24.65 15.13,24.65 15.34,24.65 14.90,24.38 14.48,23.98 14.09,23.46 13.50,23.46 12.96,23.46 12.46,23.46 13.20,23.98 13.97,24.38 14.77,24.65"/><polygon fill="#8fb5b4" points="15.34,24.65 15.55,24.65 15.77,24.65 16.00,24.65 16.00,24.38 16.00,23.98 16.00,23.46 15.35,23.46 14.71,23.46 14.09,23.46 14.48,23.98 14.90,24.38 15.34,24.65"/><polygon fill="#8fb5b4" points="16.00,24.65 16.23,24.65 16.45,24.65 16.66,24.65 17.10,24.38 17.52,23.98 17.91,23.46 17.29,23.46 16.65,23.46 16.00,23.46 16.00,23.98 16.00,24.38 16.00,24.65"/><polygon fill="#8fb5b4" points="16.66,24.65 16.87,24.65 17.06,24.65 17.23,24.65 18.03,24.38 18.80,23.98 19.54,23.46 19.04,23.46 18.50,23.46 17.91,23.46 17.52,23.98 17.10,24.38 16.66,24.65"/><polygon fill="#8fb5b4" points="17.23,24.65 17.38,24.65 17.50,24.65 17.60,24.65 18.65,24.38 19.66,23.98 20.62,23.46 20.33,23.46 19.97,23.46 19.54,23.46 18.80,23.98 18.03,24.38 17.23,24.65"/><polygon fill="#8fb5b4" points="17.60,24.65 17.68,24.65 17.72,24.65 17.74,24.65 18.87,24.38 19.96,23.98 21.00,23.46 20.96,23.46 20.83,23.46 20.62,23.46 19.66,23.98 18.65,24.38 17.60,24.65"/><polygon fill="#a8c9c8" points="11.00,23.46 11.04,23.46 11.17,23.46 11.38,23.46 10.48,22.82 9.66,22.07 8.92,21.23 8.60,21.23 8.41,21.23 8.34,21.23 9.14,22.07 10.03,22.82 11.00,23.46"/><polygon fill="#8fb5b4" points="11.38,23.46 11.67,23.46 12.03,23.46 12.46,23.46 11.78,22.82 11.15,22.07 10.58,21.23 9.92,21.23 9.37,21.23 8.92,21.23 9.66,22.07 10.48,22.82 11.38,23.46"/><polygon fill="#a8c9c8" points="12.46,23.46 12.96,23.46 13.50,23.46 14.09,23.46 13.71,22.82 13.37,22.07 13.07,21.23 12.17,21.23 11.34,21.23 10.58,21.23 11.15,22.07 11.78,22.82 12.46,23.46"/><polygon fill="#8fb5b4" points="14.09,23.46 14.71,23.46 15.35,23.46 16.00,23.46 16.00,22.82 16.00,22.07 16.00,21.23 15.00,21.23 14.02,21.23 13.07,21.23 13.37,22.07 13.71,22.82 14.09,23.46"/><polygon fill="#8fb5b4" points="16.00,23.46 16.65,23.46 17.29,23.46 17.91,23.46 18.29,22.82 18.63,22.07 18.93,21.23 17.98,21.23 17.00,21.23 16.00,21.23 16.00,22.07 16.00,22.82 16.00,23.46"/><polygon fill="#8fb5b4" points="17.91,23.46 18.50,23.46 19.04,23.46 19.54,23.46 20.22,22.82 20.85,22.07 21.42,21.23 20.66,21.23 19.83,21.23 18.93,21.23 18.63,22.07 18.29,22.82 17.91,23.46"/><polygon fill="#8fb5b4" points="19.54,23.46 19.97,23.46 20.33,23.46 20.62,23.46 21.52,22.82 22.34,22.07 23.08,21.23 22.63,21.23 22.08,21.23 21.42,21.23 20.85,22.07 20.22,22.82 19.54,23.46"/><polygon fill="#8fb5b4" points="20.62,23.46 20.83,23.46 20.96,23.46 21.00,23.46 21.97,22.82 22.86,22.07 23.66,21.23 23.59,21.23 23.40,21.23 23.08,21.23 22.34,22.07 21.52,22.82 20.62,23.46"/><polygon fill="#8fb5b4" points="8.34,21.23 8.41,21.23 8.60,21.23 8.92,21.23 8.28,20.30 7.74,19.29 7.32,18.22 6.92,18.22 6.68,18.22 6.60,18.22 7.06,19.29 7.65,20.30 8.34,21.23"/><polygon fill="#cfe2e0" points="8.92,21.23 9.37,21.23 9.92,21.23 10.58,21.23 10.09,20.30 9.68,19.29 9.36,18.22 8.54,18.22 7.86,18.22 7.32,18.22 7.74,19.29 8.28,20.30 8.92,21.23"/><polygon fill="#a8c9c8" points="10.58,21.23 11.34,21.23 12.17,21.23 13.07,21.23 12.80,20.30 12.58,19.29 12.40,18.22 11.30,18.22 10.28,18.22 9.36,18.22 9.68,19.29 10.09,20.30 10.58,21.23"/><polygon fill="#a8c9c8" points="13.07,21.23 14.02,21.23 15.00,21.23 16.00,21.23 16.00,20.30 16.00,19.29 16.00,18.22 14.77,18.22 13.57,18.22 12.40,18.22 12.58,19.29 12.80,20.30 13.07,21.23"/><polygon fill="#8fb5b4" points="16.00,21.23 17.00,21.23 17.98,21.23 18.93,21.23 19.20,20.30 19.42,19.29 19.60,18.22 18.43,18.22 17.23,18.22 16.00,18.22 16.00,19.29 16.00,20.30 16.00,21.23"/><polygon fill="#8fb5b4" points="18.93,21.23 19.83,21.23 20.66,21.23 21.42,21.23 21.91,20.30 22.32,19.29 22.64,18.22 21.72,18.22 20.70,18.22 19.60,18.22 19.42,19.29 19.20,20.30 18.93,21.23"/><polygon fill="#8fb5b4" points="21.42,21.23 22.08,21.23 22.63,21.23 23.08,21.23 23.72,20.30 24.26,19.29 24.68,18.22 24.14,18.22 23.46,18.22 22.64,18.22 22.32,19.29 21.91,20.30 21.42,21.23"/><polygon fill="#8fb5b4" points="23.08,21.23 23.40,21.23 23.59,21.23 23.66,21.23 24.35,20.30 24.94,19.29 25.40,18.22 25.32,18.22 25.08,18.22 24.68,18.22 24.26,19.29 23.72,20.30 23.08,21.23"/><polygon fill="#cfe2e0" points="6.60,18.22 6.68,18.22 6.92,18.22 7.32,18.22 7.01,17.11 6.82,15.96 6.76,14.80 6.34,14.80 6.09,14.80 6.00,14.80 6.07,15.96 6.27,17.11 6.60,18.22"/><polygon fill="#a8c9c8" points="7.32,18.22 7.86,18.22 8.54,18.22 9.36,18.22 9.12,17.11 8.98,15.96 8.93,14.80 8.07,14.80 7.34,14.80 6.76,14.80 6.82,15.96 7.01,17.11 7.32,18.22"/><polygon fill="#cfe2e0" points="9.36,18.22 10.28,18.22 11.30,18.22 12.40,18.22 12.28,17.11 12.20,15.96 12.17,14.80 11.00,14.80 9.91,14.80 8.93,14.80 8.98,15.96 9.12,17.11 9.36,18.22"/><polygon fill="#a8c9c8" points="12.40,18.22 13.57,18.22 14.77,18.22 16.00,18.22 16.00,17.11 16.00,15.96 16.00,14.80 14.69,14.80 13.41,14.80 12.17,14.80 12.20,15.96 12.28,17.11 12.40,18.22"/><polygon fill="#a8c9c8" points="16.00,18.22 17.23,18.22 18.43,18.22 19.60,18.22 19.72,17.11 19.80,15.96 19.83,14.80 18.59,14.80 17.31,14.80 16.00,14.80 16.00,15.96 16.00,17.11 16.00,18.22"/><polygon fill="#8fb5b4" points="19.60,18.22 20.70,18.22 21.72,18.22 22.64,18.22 22.88,17.11 23.02,15.96 23.07,14.80 22.09,14.80 21.00,14.80 19.83,14.80 19.80,15.96 19.72,17.11 19.60,18.22"/><polygon fill="#8fb5b4" points="22.64,18.22 23.46,18.22 24.14,18.22 24.68,18.22 24.99,17.11 25.18,15.96 25.24,14.80 24.66,14.80 23.93,14.80 23.07,14.80 23.02,15.96 22.88,17.11 22.64,18.22"/><polygon fill="#8fb5b4" points="24.68,18.22 25.08,18.22 25.32,18.22 25.40,18.22 25.73,17.11 25.93,15.96 26.00,14.80 25.91,14.80 25.66,14.80 25.24,14.80 25.18,15.96 24.99,17.11 24.68,18.22"/><polygon fill="#a8c9c8" points="6.00,14.80 6.09,14.80 6.34,14.80 6.76,14.80 6.82,13.64 7.01,12.49 7.32,11.38 6.92,11.38 6.68,11.38 6.60,11.38 6.27,12.49 6.07,13.64 6.00,14.80"/><polygon fill="#faf8f3" points="6.76,14.80 7.34,14.80 8.07,14.80 8.93,14.80 8.98,13.64 9.12,12.49 9.36,11.38 8.54,11.38 7.86,11.38 7.32,11.38 7.01,12.49 6.82,13.64 6.76,14.80"/><polygon fill="#cfe2e0" points="8.93,14.80 9.91,14.80 11.00,14.80 12.17,14.80 12.20,13.64 12.28,12.49 12.40,11.38 11.30,11.38 10.28,11.38 9.36,11.38 9.12,12.49 8.98,13.64 8.93,14.80"/><polygon fill="#cfe2e0" points="12.17,14.80 13.41,14.80 14.69,14.80 16.00,14.80 16.00,13.64 16.00,12.49 16.00,11.38 14.77,11.38 13.57,11.38 12.40,11.38 12.28,12.49 12.20,13.64 12.17,14.80"/><polygon fill="#a8c9c8" points="16.00,14.80 17.31,14.80 18.59,14.80 19.83,14.80 19.80,13.64 19.72,12.49 19.60,11.38 18.43,11.38 17.23,11.38 16.00,11.38 16.00,12.49 16.00,13.64 16.00,14.80"/><polygon fill="#a8c9c8" points="19.83,14.80 21.00,14.80 22.09,14.80 23.07,14.80 23.02,13.64 22.88,12.49 22.64,11.38 21.72,11.38 20.70,11.38 19.60,11.38 19.72,12.49 19.80,13.64 19.83,14.80"/><polygon fill="#8fb5b4" points="23.07,14.80 23.93,14.80 24.66,14.80 25.24,14.80 25.18,13.64 24.99,12.49 24.68,11.38 24.14,11.38 23.46,11.38 22.64,11.38 22.88,12.49 23.02,13.64 23.07,14.80"/><polygon fill="#8fb5b4" points="25.24,14.80 25.66,14.80 25.91,14.80 26.00,14.80 25.93,13.64 25.73,12.49 25.40,11.38 25.32,11.38 25.08,11.38 24.68,11.38 24.99,12.49 25.18,13.64 25.24,14.80"/><polygon fill="#faf8f3" points="6.60,11.38 6.68,11.38 6.92,11.38 7.32,11.38 7.74,10.31 8.28,9.30 8.92,8.37 8.60,8.37 8.41,8.37 8.34,8.37 7.65,9.30 7.06,10.31 6.60,11.38"/><polygon fill="#cfe2e0" points="7.32,11.38 7.86,11.38 8.54,11.38 9.36,11.38 9.68,10.31 10.09,9.30 10.58,8.37 9.92,8.37 9.37,8.37 8.92,8.37 8.28,9.30 7.74,10.31 7.32,11.38"/><polygon fill="#faf8f3" points="9.36,11.38 10.28,11.38 11.30,11.38 12.40,11.38 12.58,10.31 12.80,9.30 13.07,8.37 12.17,8.37 11.34,8.37 10.58,8.37 10.09,9.30 9.68,10.31 9.36,11.38"/><polygon fill="#cfe2e0" points="12.40,11.38 13.57,11.38 14.77,11.38 16.00,11.38 16.00,10.31 16.00,9.30 16.00,8.37 15.00,8.37 14.02,8.37 13.07,8.37 12.80,9.30 12.58,10.31 12.40,11.38"/><polygon fill="#cfe2e0" points="16.00,11.38 17.23,11.38 18.43,11.38 19.60,11.38 19.42,10.31 19.20,9.30 18.93,8.37 17.98,8.37 17.00,8.37 16.00,8.37 16.00,9.30 16.00,10.31 16.00,11.38"/><polygon fill="#a8c9c8" points="19.60,11.38 20.70,11.38 21.72,11.38 22.64,11.38 22.32,10.31 21.91,9.30 21.42,8.37 20.66,8.37 19.83,8.37 18.93,8.37 19.20,9.30 19.42,10.31 19.60,11.38"/><polygon fill="#a8c9c8" points="22.64,11.38 23.46,11.38 24.14,11.38 24.68,11.38 24.26,10.31 23.72,9.30 23.08,8.37 22.63,8.37 22.08,8.37 21.42,8.37 21.91,9.30 22.32,10.31 22.64,11.38"/><polygon fill="#8fb5b4" points="24.68,11.38 25.08,11.38 25.32,11.38 25.40,11.38 24.94,10.31 24.35,9.30 23.66,8.37 23.59,8.37 23.40,8.37 23.08,8.37 23.72,9.30 24.26,10.31 24.68,11.38"/><polygon fill="#cfe2e0" points="8.34,8.37 8.41,8.37 8.60,8.37 8.92,8.37 9.66,7.53 10.48,6.78 11.38,6.14 11.17,6.14 11.04,6.14 11.00,6.14 10.03,6.78 9.14,7.53 8.34,8.37"/><polygon fill="#faf8f3" points="8.92,8.37 9.37,8.37 9.92,8.37 10.58,8.37 11.15,7.53 11.78,6.78 12.46,6.14 12.03,6.14 11.67,6.14 11.38,6.14 10.48,6.78 9.66,7.53 8.92,8.37"/><polygon fill="#cfe2e0" points="10.58,8.37 11.34,8.37 12.17,8.37 13.07,8.37 13.37,7.53 13.71,6.78 14.09,6.14 13.50,6.14 12.96,6.14 12.46,6.14 11.78,6.78 11.15,7.53 10.58,8.37"/><polygon fill="#faf8f3" points="13.07,8.37 14.02,8.37 15.00,8.37 16.00,8.37 16.00,7.53 16.00,6.78 16.00,6.14 15.35,6.14 14.71,6.14 14.09,6.14 13.71,6.78 13.37,7.53 13.07,8.37"/><polygon fill="#a8c9c8" points="16.00,8.37 17.00,8.37 17.98,8.37 18.93,8.37 18.63,7.53 18.29,6.78 17.91,6.14 17.29,6.14 16.65,6.14 16.00,6.14 16.00,6.78 16.00,7.53 16.00,8.37"/><polygon fill="#cfe2e0" points="18.93,8.37 19.83,8.37 20.66,8.37 21.42,8.37 20.85,7.53 20.22,6.78 19.54,6.14 19.04,6.14 18.50,6.14 17.91,6.14 18.29,6.78 18.63,7.53 18.93,8.37"/><polygon fill="#a8c9c8" points="21.42,8.37 22.08,8.37 22.63,8.37 23.08,8.37 22.34,7.53 21.52,6.78 20.62,6.14 20.33,6.14 19.97,6.14 19.54,6.14 20.22,6.78 20.85,7.53 21.42,8.37"/><polygon fill="#a8c9c8" points="23.08,8.37 23.40,8.37 23.59,8.37 23.66,8.37 22.86,7.53 21.97,6.78 21.00,6.14 20.96,6.14 20.83,6.14 20.62,6.14 21.52,6.78 22.34,7.53 23.08,8.37"/><polygon fill="#faf8f3" points="11.00,6.14 11.04,6.14 11.17,6.14 11.38,6.14 12.34,5.62 13.35,5.22 14.40,4.95 14.32,4.95 14.28,4.95 14.26,4.95 13.13,5.22 12.04,5.62 11.00,6.14"/><polygon fill="#cfe2e0" points="11.38,6.14 11.67,6.14 12.03,6.14 12.46,6.14 13.20,5.62 13.97,5.22 14.77,4.95 14.62,4.95 14.50,4.95 14.40,4.95 13.35,5.22 12.34,5.62 11.38,6.14"/><polygon fill="#faf8f3" points="12.46,6.14 12.96,6.14 13.50,6.14 14.09,6.14 14.48,5.62 14.90,5.22 15.34,4.95 15.13,4.95 14.94,4.95 14.77,4.95 13.97,5.22 13.20,5.62 12.46,6.14"/><polygon fill="#cfe2e0" points="14.09,6.14 14.71,6.14 15.35,6.14 16.00,6.14 16.00,5.62 16.00,5.22 16.00,4.95 15.77,4.95 15.55,4.95 15.34,4.95 14.90,5.22 14.48,5.62 14.09,6.14"/><polygon fill="#cfe2e0" points="16.00,6.14 16.65,6.14 17.29,6.14 17.91,6.14 17.52,5.62 17.10,5.22 16.66,4.95 16.45,4.95 16.23,4.95 16.00,4.95 16.00,5.22 16.00,5.62 16.00,6.14"/><polygon fill="#a8c9c8" points="17.91,6.14 18.50,6.14 19.04,6.14 19.54,6.14 18.80,5.62 18.03,5.22 17.23,4.95 17.06,4.95 16.87,4.95 16.66,4.95 17.10,5.22 17.52,5.62 17.91,6.14"/><polygon fill="#cfe2e0" points="19.54,6.14 19.97,6.14 20.33,6.14 20.62,6.14 19.66,5.62 18.65,5.22 17.60,4.95 17.50,4.95 17.38,4.95 17.23,4.95 18.03,5.22 18.80,5.62 19.54,6.14"/><polygon fill="#a8c9c8" points="20.62,6.14 20.83,6.14 20.96,6.14 21.00,6.14 19.96,5.62 18.87,5.22 17.74,4.95 17.72,4.95 17.68,4.95 17.60,4.95 18.65,5.22 19.66,5.62 20.62,6.14"/></g><path fill="#faf8f3" d="M26 3.6l.85 2.3 2.3.85-2.3.85-.85 2.3-.85-2.3-2.3-.85 2.3-.85z"/></svg>NoVA Party Venues</div>
-<div><h2>Browse by city</h2><ul><li><a href="/cities/alexandria/">Alexandria</a></li><li><a href="/cities/sterling/">Sterling</a></li><li><a href="/cities/fairfax/">Fairfax</a></li><li><a href="/cities/ashburn/">Ashburn</a></li><li><a href="/cities/arlington/">Arlington</a></li><li><a href="/cities/reston/">Reston</a></li><li><a href="/cities/woodbridge/">Woodbridge</a></li><li><a href="/cities/falls-church/">Falls Church</a></li><li><a href="/cities/herndon/">Herndon</a></li><li><a href="/cities/leesburg/">Leesburg</a></li><li><a href="/cities/manassas/">Manassas</a></li><li><a href="/cities/chantilly/">Chantilly</a></li><li><a href="/cities/springfield/">Springfield</a></li><li><a href="/cities/vienna/">Vienna</a></li><li><a href="/cities/annandale/">Annandale</a></li><li><a href="/cities/lorton/">Lorton</a></li><li><a href="/cities/centreville/">Centreville</a></li><li><a href="/cities/mclean/">McLean</a></li><li><a href="/cities/dale-city/">Dale City</a></li><li><a href="/cities/fairfax-station/">Fairfax Station</a></li><li><a href="/cities/burke/">Burke</a></li><li><a href="/cities/gainesville/">Gainesville</a></li><li><a href="/cities/purcellville/">Purcellville</a></li></ul></div>
+<div><h2>Browse by city</h2><ul><li><a href="/cities/alexandria/">Alexandria</a></li><li><a href="/cities/sterling/">Sterling</a></li><li><a href="/cities/fairfax/">Fairfax</a></li><li><a href="/cities/ashburn/">Ashburn</a></li><li><a href="/cities/arlington/">Arlington</a></li><li><a href="/cities/reston/">Reston</a></li><li><a href="/cities/woodbridge/">Woodbridge</a></li><li><a href="/cities/falls-church/">Falls Church</a></li><li><a href="/cities/herndon/">Herndon</a></li><li><a href="/cities/leesburg/">Leesburg</a></li><li><a href="/cities/manassas/">Manassas</a></li><li><a href="/cities/chantilly/">Chantilly</a></li><li><a href="/cities/springfield/">Springfield</a></li><li><a href="/cities/vienna/">Vienna</a></li><li><a href="/cities/annandale/">Annandale</a></li><li><a href="/cities/lorton/">Lorton</a></li><li><a href="/cities/centreville/">Centreville</a></li><li><a href="/cities/dale-city/">Dale City</a></li><li><a href="/cities/mclean/">McLean</a></li><li><a href="/cities/fairfax-station/">Fairfax Station</a></li><li><a href="/cities/burke/">Burke</a></li><li><a href="/cities/gainesville/">Gainesville</a></li><li><a href="/cities/purcellville/">Purcellville</a></li><li><a href="/cities/tysons/">Tysons</a></li></ul></div>
 <div><h2>Browse by venue type</h2><ul><li><a href="/types/nature-park-pavilion/">Nature, Park &amp; Pavilion</a></li><li><a href="/types/indoor-play-trampoline-arcade/">Indoor Play, Trampoline &amp; Arcade</a></li><li><a href="/types/active-sports-climbing-ninja/">Active, Sports, Climbing &amp; Ninja</a></li><li><a href="/types/pool-rec-center/">Pool &amp; Rec Center</a></li><li><a href="/types/creative-craft-art/">Creative, Craft &amp; Art</a></li><li><a href="/types/bowling-golf-skating/">Bowling, Golf &amp; Skating</a></li><li><a href="/types/community-rental-hall/">Community &amp; Rental Hall</a></li><li><a href="/types/museum-educational/">Museum &amp; Educational</a></li><li><a href="/types/farm-zoo-animal/">Farm, Zoo &amp; Animal</a></li><li><a href="/types/tea-spa/">Tea &amp; Spa</a></li><li><a href="/types/entertainment-mobile-party-service/">Entertainment &amp; Mobile Party Service</a></li></ul></div>
-<p class="claim wide"><strong>Own a party venue?</strong> <a href="https://tally.so/r/Ar2E8D?listing=">Claim or update your listing</a>, free.</p>
-<p class="wide">Prices and policies are gathered from venue websites, last reviewed November 2026, and can change. "Starting price" is the lowest total package price we found, not a quote. Always confirm details, availability and current pricing with the venue before booking. "Recommended by neighbors" counts how often a venue was suggested in a local parents' group.</p>
+<p class="claim wide"><strong>Own a party venue?</strong> <a href="https://tally.so/r/Ar2E8D">Claim or update your listing</a>, free.</p>
+<p class="wide foot-links"><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a></p>
+<p class="wide">Prices and policies are gathered from each venue's own website or official parks page, and can change. "Starting price" is the lowest total package price we found, not a quote. Always confirm details, availability and current pricing with the venue before booking. See <a href="/about/#recommendations">how recommendations are counted</a>.</p>
 </div></footer>
 <!-- BROWSE:END -->
 
@@ -108,7 +113,8 @@
   var HAVE_MAP = Object.keys(COORDS).length > 0;
   var LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
   var $ = function (id) { return document.getElementById(id); };
-  var F = { city: [], type: [], setting: [], price: [], food: [], catering: [] };   // multi-select values (OR within a filter, AND across filters)
+  var F = { city: [], type: [], setting: [], price: [], ptype: [], food: [], catering: [] };
+  var PAGE = 24, shown = PAGE, lastSig = "";   // multi-select values (OR within a filter, AND across filters)
   var curTypes = [];
   var curList = [];
   var showFav = false;
@@ -123,8 +129,36 @@
     else if (v.age && /^\d+-\d+$/.test(v.age)) { var p = v.age.split("-"); v._amin = parseInt(p[0], 10); v._amax = parseInt(p[1], 10); }
   });
 
+  // Activity words found in a venue's own name or price note. The venue type label is not searched.
+  var ACTS = [   // [tag, pattern for the venue name, pattern for the price note]
+    ["trampoline", /trampoline|sky zone|urban air|launch|altitude|get air|pump it up|bounce|jump/i, /trampoline/i],
+    ["laser tag", /laser/i, /laser tag/i],
+    ["swim", /swim|pool|waterpark|aquatic|splash/i, /swim|pool party|waterpark/i],
+    ["climbing", /climb|ninja|sportrock|vertical rock/i, /climbing|ninja/i],
+    ["crafts", /pottery|paint|craft|clay|slime|build-a-bear|\bart\b/i, /pottery|painting|crafts?\b/i],
+    ["bowling", /bowl/i, /bowling/i],
+    ["mini golf", /mini golf|miniature golf/i, /mini golf/i],
+    ["skating", /skat/i, /skating/i],
+    ["arcade", /arcade/i, /arcade/i]
+  ];
+  V.forEach(function (v) {
+    v._tags = ACTS.filter(function (a) { return a[1].test(v.n) || a[2].test(v.pn || ""); }).map(function (a) { return a[0]; });
+    v._hay = (v.n + " " + (v.grp || "") + " " + v.c + " " + v._tags.join(" ")).toLowerCase();
+    v._done = (v.pr != null ? 1 : 0) + (v.mx != null || v.mn != null ? 1 : 0) + (v.age ? 1 : 0) + (v.a ? 1 : 0) + (v.p ? 1 : 0) + (v.w ? 1 : 0) + (v.f ? 1 : 0) + (v.k ? 1 : 0) + (v.s ? 1 : 0);
+    v._pt = v.pr == null ? "" : v.pu ? "person" : v.pk === "space rental" ? "rental" : v.pk === "party package" ? "package" : "";
+  });
+  var COUNTY = {
+    "Arlington, Alexandria and Falls Church": ["Alexandria", "Arlington", "Falls Church"],
+    "Fairfax County and Fairfax City": ["Annandale", "Burke", "Centreville", "Chantilly", "Clifton", "Fairfax", "Fairfax Station", "Franconia", "Great Falls", "Herndon", "Lorton", "McLean", "Oakton", "Reston", "Springfield", "Tysons", "Vienna"],
+    "Loudoun County": ["Aldie", "Ashburn", "Bluemont", "Dulles", "Hamilton", "Leesburg", "Middleburg", "Purcellville", "South Riding", "Sterling"],
+    "Prince William County": ["Bristow", "Dale City", "Gainesville", "Haymarket", "Lake Ridge", "Manassas", "Manassas Park", "Nokesville", "Triangle", "Woodbridge"]
+  };
+  function countyOf(c) { var g = Object.keys(COUNTY).filter(function (k) { return COUNTY[k].indexOf(c) > -1; })[0]; return g || "Other areas"; }
+  function puTxt(v) { return v.pu ? " " + v.pu : v.pk ? " \u00b7 " + v.pk : ""; }
+
   var TYPES = Array.from(new Set(V.map(function (v) { return v.t; }))).sort();
-  var CITIES = Array.from(new Set(V.map(function (v) { return v.c; }))).sort();
+  var GROUPS = Object.keys(COUNTY).concat(["Other areas"]);
+  var CITIES = Array.from(new Set(V.filter(function (v) { return v.c !== "Mobile" && v.c !== "Unknown"; }).map(function (v) { return v.c; }))).sort(function (a, b) { return GROUPS.indexOf(countyOf(a)) - GROUPS.indexOf(countyOf(b)) || a.localeCompare(b); });
   function tIdx(t) { return TYPES.indexOf(t) % 12; }
   function typeLabel(t) { var p = t.split(" / "); return p.length > 1 ? p.slice(0, -1).join(", ") + " & " + p[p.length - 1] : p[0]; }
   function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
@@ -133,7 +167,7 @@
 
   /* ---------- multi-select dropdowns ---------- */
   var MS = {};
-  function makeMs(id, opts, allLabel, noun) {
+  function makeMs(id, opts, allLabel, noun, find) {
     var root = $(id);
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "ms-btn"; btn.id = id + "-b";
@@ -142,11 +176,23 @@
     var panel = document.createElement("div");
     panel.className = "ms-panel"; panel.hidden = true;
     panel.setAttribute("role", "group"); panel.setAttribute("aria-labelledby", id + "-l");
-    panel.innerHTML = opts.map(function (o) {
-      return '<label><input type="checkbox" value="' + esc(o.v) + '"><span>' + esc(o.l) + '</span>' + (o.n != null ? '<span class="n">' + o.n + '</span>' : "") + '</label>';
+    var lastG = null;
+    panel.innerHTML = (find ? '<input type="search" class="ms-find" placeholder="Type a city" aria-label="Find a city">' : "") + opts.map(function (o) {
+      var gh = "";
+      if (o.g !== undefined && o.g !== lastG) { lastG = o.g; gh = '<div class="ms-grp">' + esc(o.g) + '</div>'; }
+      return gh + '<label><input type="checkbox" value="' + esc(o.v) + '"><span>' + esc(o.l) + '</span>' + (o.n != null ? '<span class="n">' + o.n + '</span>' : "") + '</label>';
     }).join("") + '<div class="ms-foot"><button type="button" class="linkbtn" data-a="clear">Clear</button><button type="button" class="linkbtn" data-a="done">Done</button></div>';
     root.appendChild(btn); root.appendChild(panel);
     var labels = {}; opts.forEach(function (o) { labels[o.v] = o.l; });
+    var findBox = panel.querySelector(".ms-find");
+    if (findBox) findBox.addEventListener("input", function () {
+      var t = findBox.value.trim().toLowerCase(), grp = null, any = false;
+      [].slice.call(panel.children).forEach(function (el) {
+        if (el.classList.contains("ms-grp")) { if (grp) grp.hidden = !any; grp = el; any = false; }
+        else if (el.tagName === "LABEL") { var ok = !t || el.textContent.toLowerCase().indexOf(t) > -1; el.hidden = !ok; if (ok) any = true; }
+      });
+      if (grp) grp.hidden = !any;
+    });
 
     function sync() {
       var sel = F[id];
@@ -188,16 +234,17 @@
   });
 
   var cityCount = {}; V.forEach(function (v) { cityCount[v.c] = (cityCount[v.c] || 0) + 1; });
-  makeMs("city", CITIES.map(function (c) { return { v: c, l: c, n: cityCount[c] }; }), "All cities", "cities");
+  makeMs("city", CITIES.map(function (c) { return { v: c, l: c, n: cityCount[c], g: countyOf(c) }; }), "All cities", "cities", true);
   var typeCount = {}; V.forEach(function (v) { typeCount[v.t] = (typeCount[v.t] || 0) + 1; });
   makeMs("type", TYPES.map(function (t) { return { v: t, l: typeLabel(t), n: typeCount[t] }; }), "All types", "types");
   makeMs("setting", [{ v: "Indoor", l: "Indoor" }, { v: "Outdoor", l: "Outdoor" }], "Any", "settings");
   makeMs("price", [{ v: "0-199", l: "Under $200" }, { v: "200-399", l: "$200 to $399" }, { v: "400-699", l: "$400 to $699" }, { v: "700-99999", l: "$700 and up" }], "Any", "price ranges");
+  makeMs("ptype", [{ v: "package", l: "Party package" }, { v: "rental", l: "Space rental" }, { v: "person", l: "Per person or per hour" }], "Any", "options");
   makeMs("food", [{ v: "Yes", l: "Food included" }, { v: "Add-on", l: "Food as an add-on" }, { v: "No", l: "Bring your own food" }], "Any", "options");
   makeMs("catering", [{ v: "Yes", l: "Outside food allowed" }, { v: "Cake only", l: "Cake or cupcakes only" }, { v: "Fee", l: "Outside food for a fee" }], "Any", "options");
 
   ["q", "guests", "age"].forEach(function (id) { $(id).addEventListener("input", function () { render(true); }); });
-  ["pricedOnly", "sort"].forEach(function (id) { $(id).addEventListener("change", function () { render(); }); });
+  ["pricedOnly", "confirmedOnly", "mobileOnly", "sort"].forEach(function (id) { $(id).addEventListener("change", function () { render(); }); });
   $("mapSearch").addEventListener("change", function () {
     mapSearch = $("mapSearch").checked;
     mapBounds = mapSearch && mapObj ? mapObj.getBounds() : null;
@@ -214,12 +261,12 @@
   $("applied").addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".pill"); if (!b) return;
     var k = b.getAttribute("data-k");
-    if (k === "pricedOnly") $("pricedOnly").checked = false; else MS[k].clear();
+    if (k === "pricedOnly" || k === "confirmedOnly" || k === "mobileOnly") $(k).checked = false; else MS[k].clear();
     render();
   });
   function clearAll() {
     ["q", "guests", "age"].forEach(function (id) { $(id).value = ""; });
-    $("pricedOnly").checked = false;
+    $("pricedOnly").checked = false; $("confirmedOnly").checked = false; $("mobileOnly").checked = false;
     Object.keys(MS).forEach(function (k) { MS[k].clear(); });
     curTypes = []; showFav = false; mapSearch = false; mapBounds = null; $("mapSearch").checked = false;
     render();
@@ -229,7 +276,7 @@
   /* ---------- filtering ---------- */
   function matches(v, skipType) {
     var q = $("q").value.trim().toLowerCase();
-    if (q && (v.n + " " + v.t + " " + v.c + " " + (v.pn || "")).toLowerCase().indexOf(q) === -1) return false;
+    if (q && !q.split(/\s+/).every(function (t) { return v._hay.indexOf(t) > -1; })) return false;
     if (showFav && !FAVS.has(v.n)) return false;
     if (mapSearch && mapBounds) { var cc = COORDS[v.n]; if (!cc || !mapBounds.contains(cc)) return false; }
     if (!skipType && curTypes.length && curTypes.indexOf(v.t) === -1) return false;
@@ -242,14 +289,19 @@
       if (v.pr == null || v.pu) return false;   // per-person / per-hour prices are not totals, so they stay out of the price bands
       if (!F.price.some(function (r) { var b = r.split("-"); return v.pr >= parseFloat(b[0]) && v.pr <= parseFloat(b[1]); })) return false;
     }
+    if (F.ptype.length && F.ptype.indexOf(v._pt) === -1) return false;
     if ($("pricedOnly").checked && v.pr == null) return false;
+    if ($("mobileOnly").checked && v.c !== "Mobile") return false;
+    var conf = $("confirmedOnly").checked;
     var g = parseInt($("guests").value, 10);
-    if (g && v.mx != null && v.mx < g) return false;           // unknown max stays in
+    if (g && v.mx != null && v.mx < g) return false;
+    if (g && v.mx == null && conf) return false;               // otherwise unknown max stays in, and is counted separately
     var a = $("age").value;
     if (a !== "" && v._amin != null) {
       var n = parseInt(a, 10);
-      if (n < v._amin || n > v._amax) return false;            // unknown age stays in
+      if (n < v._amin || n > v._amax) return false;
     }
+    if (a !== "" && v._amin == null && conf) return false;
     return true;
   }
 
@@ -265,7 +317,8 @@
       var ma = a.mx == null ? -1 : a.mx, mb = b.mx == null ? -1 : b.mx;
       return mb - ma || byName(a, b);
     });
-    return list.sort(function (a, b) { return (a.st ? 1 : 0) - (b.st ? 1 : 0) || (b.m || 0) - (a.m || 0) || byName(a, b); });
+    // Best match: open venues first, then how much we know, then neighbor recommendations.
+    return list.sort(function (a, b) { return (a.st ? 1 : 0) - (b.st ? 1 : 0) || b._done - a._done || (b.m || 0) - (a.m || 0) || byName(a, b); });
   }
 
   /* ---------- cards ---------- */
@@ -277,7 +330,7 @@
     var specs = specList.length ? '<div class="specs" style="grid-template-columns:repeat(' + specList.length + ',1fr)">' + specList.map(function (r) { return '<div><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></div>'; }).join("") + '</div>' : "";
     var quiet = !guests && !ages ? "Call for ages and group size" : !guests ? "Call for group size" : !ages ? "Call for ages" : "";
     var slug = (window.SLUGS || {})[v.n];
-    var badges = (v.m >= 3 ? '<span class="badge rec">Recommended by neighbors</span>' : "") +
+    var badges = (v.m >= 3 ? '<a class="badge rec" href="/about/#recommendations">Recommended by ' + v.m + ' neighbors</a>' : "") +
                  (v.grp ? '<span class="badge multi">Multiple locations</span>' : "") +
                  (v.st ? '<span class="badge status">' + esc(v.sd || { seasonal: "Seasonal", booking: "Booking opens later", members: "Members only", closed: "Closed" }[v.st] || "") + '</span>' : "") +
                  (v.fl ? '<span class="badge warn">Details to confirm</span>' : "");
@@ -300,7 +353,7 @@
       '<div class="card-top"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' + badges + '</div>' +
       '<div class="card-body"><h3>' + title + '</h3>' +
       '<div class="loc">' + esc(v.c) + (v.c === "Mobile" || v.c === "Unknown" ? "" : ", VA") + '</div>' +
-      (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (v.pu ? ' <small>' + esc(v.pu) + '</small>' : "") + '</div>' : "") +
+      (v.pr != null ? '<div class="price"><small>From</small> ' + money(v.pr) + (puTxt(v) ? ' <small>' + esc(puTxt(v).trim()) + '</small>' : "") + '</div>' : "") +
       specs + (quiet ? '<p class="quiet">' + quiet + '</p>' : "") +
       (v.pn ? '<p class="note">' + esc(v.pn) + '</p>' : "") + (v.pm && (!v.pe || v.pe >= new Date().toISOString().slice(0, 10)) ? '<p class="note promo">' + esc(v.pm) + '</p>' : "") +
       (tags.length ? '<div class="tags">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
@@ -334,6 +387,7 @@
   /* ---------- map ---------- */
   var mq = window.matchMedia("(min-width: 900px)");
   var view = store("nvpv-view") || (mq.matches ? "side" : "list");
+  var NOVA = [[38.62, -77.92], [39.2, -77.05]];   // Northern Virginia
   var mapObj = null, layer = null, markers = {}, loading = false, queued = [];
 
   function effView() {
@@ -350,12 +404,12 @@
     return '<div class="pop t' + tIdx(v.t) + '">' + favBtnHtml(v.n) + '<span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>' +
       '<strong>' + (slug ? '<a href="/venues/' + esc(slug) + '/">' + esc(v.n) + '</a>' : esc(v.n)) + '</strong>' +
       '<div>' + esc(v.c) + ', VA</div>' +
-      '<div class="pp">' + (v.pr != null ? "From " + money(v.pr) + (v.pu ? " " + v.pu : "") : "") + '</div>' +
+      '<div class="pp">' + (v.pr != null ? "From " + money(v.pr) + puTxt(v) : "") + '</div>' +
       '<div class="pl">' + (slug ? '<a href="/venues/' + esc(slug) + '/">Details</a>' : "") +
       (v.a ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.a) + '" target="_blank" rel="noopener">Directions</a>' : "") + '</div></div>';
   }
   function initMap() {
-    mapObj = L.map("map").setView([38.93, -77.4], 10);
+    mapObj = L.map("map").fitBounds(NOVA);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -395,10 +449,10 @@
     progUntil = Date.now() + 800;
     mapObj.invalidateSize();
     layer.clearLayers(); markers = {};
-    var pts = [], missing = 0;
+    var pts = [], missing = 0, mobile = 0;
     list.forEach(function (v) {
       var c = COORDS[v.n];
-      if (!c) { missing++; return; }
+      if (!c) { if (v.c === "Mobile") mobile++; else missing++; return; }
       var m = L.marker(c, {
         icon: pinIcon(v),
         title: v.n, riseOnHover: true
@@ -408,9 +462,9 @@
       m.addTo(layer);
       markers[v.n] = m; pts.push(c);
     });
-    if (fit !== false && pts.length) mapObj.fitBounds(pts, { padding: [36, 36], maxZoom: 14 });
+    if (fit !== false) { if (pts.length) mapObj.fitBounds(pts, { padding: [36, 36], maxZoom: 14 }); else mapObj.fitBounds(NOVA); }
     $("mapnote").textContent = list.length === 0 ? (mapSearch ? "No venues in this area. Zoom out or move the map." : "No venues match your filters") :
-      pts.length + " of " + list.length + " venues on the map" + (missing ? " (the rest have no fixed location)" : "");
+      pts.length + " of " + list.length + " venues on the map" + (mobile ? " \u00b7 " + mobile + " travel to you" : "") + (missing ? " \u00b7 " + missing + " not placed yet" : "");
   }
   function applyView() {
     var ev = effView();
@@ -449,14 +503,16 @@
   });
 
   function paintMore() {
-    var moreActive = ["setting", "price", "food", "catering"].filter(function (k) { return F[k].length; }).length + ($("pricedOnly").checked ? 1 : 0);
+    var moreActive = ["setting", "price", "ptype", "food", "catering"].filter(function (k) { return F[k].length; }).length + ($("pricedOnly").checked ? 1 : 0) + ($("confirmedOnly").checked ? 1 : 0) + ($("mobileOnly").checked ? 1 : 0);
     var expanded = !$("more").hidden;
     $("moreBtn").textContent = (expanded ? "Fewer filters" : "More filters") + (moreActive ? " (" + moreActive + ")" : "");
     var pills = [];
     if (!expanded) {
-      [["setting", "Setting"], ["price", "Price"], ["food", "Food"], ["catering", "Outside food"]].forEach(function (p) {
+      [["setting", "Setting"], ["price", "Price"], ["ptype", "Price covers"], ["food", "Food"], ["catering", "Outside food"]].forEach(function (p) {
         if (F[p[0]].length) pills.push('<button type="button" class="pill" data-k="' + p[0] + '" aria-label="Remove filter ' + p[1] + ': ' + esc(MS[p[0]].text()) + '">' + p[1] + ": " + esc(MS[p[0]].text()) + ' <b aria-hidden="true">&times;</b></button>');
       });
+      if ($("confirmedOnly").checked) pills.push('<button type="button" class="pill" data-k="confirmedOnly" aria-label="Remove filter: confirmed only">Confirmed only <b aria-hidden="true">&times;</b></button>');
+      if ($("mobileOnly").checked) pills.push('<button type="button" class="pill" data-k="mobileOnly" aria-label="Remove filter: comes to you">Comes to you <b aria-hidden="true">&times;</b></button>');
       if ($("pricedOnly").checked) pills.push('<button type="button" class="pill" data-k="pricedOnly" aria-label="Remove filter: listed price only">Listed price only <b aria-hidden="true">&times;</b></button>');
     }
     $("applied").innerHTML = pills.join("");
@@ -472,18 +528,30 @@
     var list = sortList(V.filter(function (v) { return matches(v, false); }));
     curList = list;
     var selFilters = Object.keys(F).filter(function (k) { return F[k].length; }).length;
-    var active = showFav || mapSearch || selFilters > 0 || curTypes.length > 0 || $("q").value !== "" || $("guests").value !== "" || $("age").value !== "" || $("pricedOnly").checked;
+    var active = showFav || mapSearch || selFilters > 0 || curTypes.length > 0 || $("q").value !== "" || $("guests").value !== "" || $("age").value !== "" || $("pricedOnly").checked || $("confirmedOnly").checked || $("mobileOnly").checked;
     paintMore();
     $("reset").hidden = !active;
     $("count").textContent = list.length + (list.length === 1 ? " venue" : " venues") + (active ? " match" : "");
     renderChips();
     $("results").classList.toggle("quiet", quiet === true);
-    $("results").innerHTML = list.length ? list.map(card).join("") :
+    var sig = JSON.stringify([F, $("q").value, $("guests").value, $("age").value, $("pricedOnly").checked, $("confirmedOnly").checked, $("mobileOnly").checked, $("sort").value, showFav, mapSearch && mapBounds ? mapBounds.toBBoxString() : ""]);
+    if (sig !== lastSig) { shown = PAGE; lastSig = sig; }
+    var g0 = parseInt($("guests").value, 10), a0 = $("age").value, unk = 0, ukG = false, ukA = false;
+    list.forEach(function (v) { var x = false; if (g0 && v.mx == null) { ukG = true; x = true; } if (a0 !== "" && v._amin == null) { ukA = true; x = true; } if (x) unk++; });
+    var fits = [g0 ? g0 + (g0 === 1 ? " guest" : " guests") : "", a0 !== "" ? "a " + a0 + "-year-old" : ""].filter(Boolean).join(" and ");
+    $("countnote").textContent = (g0 || a0 !== "") && list.length ? (list.length - unk) + (list.length - unk === 1 ? " venue fits " : " venues fit ") + fits + (unk ? " \u00b7 " + unk + " more haven\u2019t published " + (ukG && ukA ? "a limit or age range" : ukG ? "a limit" : "an age range") : "") : "";
+    $("countnote").hidden = !$("countnote").textContent;
+    $("results").innerHTML = list.length ? list.slice(0, shown).map(card).join("") :
       (showFav && FAVS.count() === 0 ? '<div class="empty"><b>No saved venues yet</b><p>Tap the star on any venue to save it here. Saved venues stay on this device.</p><button class="btn primary" type="button" id="emptyReset">Show all venues</button></div>' : '<div class="empty"><b>' + (mapSearch ? "No venues in this map area" : "No venues match those filters") + '</b><p>' + (mapSearch ? "Zoom out or move the map, or turn off Search as I move the map." : "Try a different city, a larger price range, or fewer filters.") + '</p><button class="btn primary" type="button" id="emptyReset">Clear all filters</button></div>');
     FAVS.paint($("results"));
+    var left = list.length - shown;
+    $("showmore").hidden = left <= 0;
+    if (left > 0) $("showMoreBtn").textContent = "Show " + Math.min(PAGE, left) + " more (" + left + " left)";
     var er = $("emptyReset"); if (er) er.addEventListener("click", clearAll);
     if (effView() !== "list") ensureMap(function () { updateMap(curList, !mapSearch); });
   }
+  $("showMoreBtn").addEventListener("click", function () { shown += PAGE; render(true); $("showMoreBtn").focus(); });
+  try { var qp = new URLSearchParams(location.search).get("q"); if (qp) $("q").value = qp; } catch (e) {}
   render();
   applyView();
 })();
