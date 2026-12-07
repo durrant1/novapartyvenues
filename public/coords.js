@@ -24,17 +24,13 @@ window.COORDS = {
   38.96618,
   -77.39678
  ],
- "Brown's Chapel (Reston Association)": [
-  38.97256,
-  -77.34049
- ],
  "Bull Run Park / Atlantis Waterpark": [
   38.80268,
   -77.47857
  ],
  "Bull Run Regional Park - Shelter #2": [
-  38.80268,
-  -77.47857
+  38.80298,
+  -77.47897
  ],
  "Burke Lake Park": [
   38.78662,
@@ -176,6 +172,10 @@ window.COORDS = {
   38.97856,
   -77.38446
  ],
+ "Monster Mini Golf Chantilly": [
+  38.89461,
+  -77.43985
+ ],
  "My Gym Burke": [
   38.79571,
   -77.27272
@@ -191,6 +191,10 @@ window.COORDS = {
  "Oakmont Rec Center & Mini Golf (Oak Marr)": [
   38.87515,
   -77.31416
+ ],
+ "Play N Learn Chantilly": [
+  38.8915,
+  -77.44576
  ],
  "Play Street Museum Fairfax": [
   38.8699,
@@ -215,6 +219,10 @@ window.COORDS = {
  "Scramble Indoor Play": [
   38.88046,
   -77.17164
+ ],
+ "Sew Magarbo": [
+  39.05791,
+  -77.44535
  ],
  "Signal Bay Waterpark": [
   38.75457,
@@ -280,6 +288,90 @@ window.COORDS = {
   39.00945,
   -77.4188
  ],
+ "Play Street Museum Ashburn": [
+  39.04448,
+  -77.47422
+ ],
+ "Sky Zone Dulles Town Center": [
+  39.03325,
+  -77.42584
+ ],
+ "Sky Zone Manassas": [
+  38.78703,
+  -77.51065
+ ],
+ "Chuck E. Cheese Sterling": [
+  39.03009,
+  -77.41973
+ ],
+ "Chuck E. Cheese Manassas": [
+  38.79583,
+  -77.52024
+ ],
+ "Dave & Buster's Springfield": [
+  38.77417,
+  -77.17546
+ ],
+ "Goldfish Swim School Alexandria": [
+  38.804,
+  -77.05757
+ ],
+ "Goldfish Swim School Ashburn": [
+  39.02869,
+  -77.45152
+ ],
+ "Goldfish Swim School Lake Ridge": [
+  38.68405,
+  -77.31883
+ ],
+ "The Little Gym Fairfax": [
+  38.87856,
+  -77.39179
+ ],
+ "The Little Gym Falls Church": [
+  38.89318,
+  -77.18793
+ ],
+ "The Little Gym Arlington": [
+  38.8808,
+  -77.08648
+ ],
+ "The Little Gym Alexandria (Huntley Meadows)": [
+  38.80114,
+  -77.07736
+ ],
+ "The Little Gym Dulles Landing": [
+  38.93766,
+  -77.51999
+ ],
+ "My Gym Manassas": [
+  38.78591,
+  -77.51191
+ ],
+ "KidCreate Studio Fairfax Station": [
+  38.78412,
+  -77.32759
+ ],
+ "KidCreate Studio Alexandria": [
+  38.79697,
+  -77.04906
+ ],
+ "Urban Air Adventure Park Woodbridge": [
+  38.65332,
+  -77.28427
+ ],
+ "Urban Air Adventure Park Gainesville": [
+  38.7948,
+  -77.63055
+ ],
+ "Pump It Up Alexandria": [
+  38.80056,
+  -77.06427
+ ],
+ "Brown's Chapel (Reston Association)": [
+  38.97256,
+  -77.34049
+ ],
  "The WaterMine": [
   38.96116,
   -77.31865
@@ -296,17 +388,9 @@ window.COORDS = {
   39.04086,
   -77.52191
  ],
- "Monster Mini Golf Chantilly": [
-  38.89461,
-  -77.43985
- ],
  "Party a la Kart": [
   39.04494,
   -77.45182
- ],
- "Play N Learn Chantilly": [
-  38.8915,
-  -77.44576
  ],
  "Vertical Rock Indoor Climbing (Tysons)": [
   38.92454,

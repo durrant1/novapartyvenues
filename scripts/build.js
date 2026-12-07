@@ -30,9 +30,9 @@ const CONTACT = 'hello@novapartyvenues.com'; // shown in the "claim your listing
 // 'https://docs.google.com/forms/d/e/FORM_ID/viewform?usp=pp_url&entry.123456789={slug}'
 const CLAIM_FORM = 'https://tally.so/r/Ar2E8D?listing={slug}';
 const TODAY = new Date().toISOString().slice(0, 10);
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-// About page: Lynn writes this in his own words. While it is empty the About page leaves the section out and the build prints a warning.
-const ABOUT_WHO = '';
+// About page text. Lynn can add one line in his own words after the first sentence.
+const ABOUT_WHO = "This site is an independent local guide to kids' birthday party venues across Northern Virginia. Every listing comes from the venue's own website or the official parks page, and anything we couldn't confirm is left out rather than guessed. If you spot a mistake, email hello@novapartyvenues.com and we'll fix it.";
+// To add your own line about who you are, put it after the first sentence of ABOUT_WHO.
 
 global.window = {};
 require(path.join(PUB, 'data.js'));
@@ -52,20 +52,19 @@ const joinList = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') 
 
 const ALLTYPES = Array.from(new Set(ALL.map((v) => v.t))).sort();
 const tIdx = (t) => ALLTYPES.indexOf(t) % 12;
-const cityLine = (v) => (v.c === 'Mobile' ? 'Mobile service' : v.c === 'Unknown' ? 'Virginia' : v.c + ', VA');
+const cityLine = (v) => (v.c === 'Mobile' ? 'Comes to you' : v.c === 'Unknown' ? 'Virginia' : v.c + ', VA');
 // Unknowns are hidden, never printed as placeholders. One quiet line covers what is missing.
 const dash = (t) => String(t).replace(/(\d)-(\d)/g, '$1–$2');
-const guestVal = (v) => (v.mn != null && v.mx != null ? v.mn + '–' + v.mx : v.mx != null ? 'Up to ' + v.mx : v.mn != null ? v.mn + '+' : '');
+// A minimum of 1 (or none) is not a real minimum, so those ranges read "Up to N".
+const minGuests = (v) => (v.mn != null && v.mn > 1 ? v.mn : null);
+const guestVal = (v) => (minGuests(v) != null && v.mx != null ? minGuests(v) + '–' + v.mx : v.mx != null ? 'Up to ' + v.mx : minGuests(v) != null ? minGuests(v) + '+' : '');
 const settingVal = (v) => (v.s === 'Both' ? 'Indoor & outdoor' : v.s || '');
 const quietLine = (v) => { const g = guestVal(v), a = v.age; return !g && !a ? 'Call for ages and group size' : !g ? 'Call for group size' : !a ? 'Call for ages' : ''; };
-const sizeText = (v) => (v.mn != null && v.mx != null ? v.mn + '–' + v.mx + ' guests' : v.mx != null ? 'Up to ' + v.mx + ' guests' : v.mn != null ? 'Minimum ' + v.mn + ' guests' : '');
+const sizeText = (v) => (minGuests(v) != null && v.mx != null ? minGuests(v) + '–' + v.mx + ' guests' : v.mx != null ? 'Up to ' + v.mx + ' guests' : minGuests(v) != null ? 'Minimum ' + minGuests(v) + ' guests' : '');
 const ageText = (v) => (v.age ? (v.age === 'All ages' ? 'All ages' : 'Ages ' + dash(v.age)) : '');
 const foodText = (v) => ({ Yes: 'Food included in packages', 'Add-on': 'Food available as an add-on', No: 'Bring your own food' }[v.f] || '');
 const cateringText = (v) => ({ Yes: 'Outside food allowed', 'Cake only': 'Outside cake or cupcakes only', Fee: 'Outside food allowed for a fee', No: 'No outside food' }[v.k] || '');
 const puText = (v) => (v.pu ? ' ' + v.pu : v.pk ? ' \u00b7 ' + v.pk : '');
-const whenText = (ck) => { const m = /^(\d{4})-(\d{2})/.exec(ck || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; };
-// Dates are shown only when stored: ps = where the price came from, ck = when the listing was last checked.
-const datesLine = (v) => [v.ps ? 'Prices from ' + v.ps : '', v.ck && whenText(v.ck) ? 'checked ' + whenText(v.ck) : ''].filter(Boolean).join(' \u00b7 ').replace(/^./, (c) => c.toUpperCase());
 const recBadge = (v) => (v.m >= 3 ? '<a class="badge rec" href="/about/#recommendations">Recommended by ' + v.m + ' neighbors</a>' : '');
 const titleFor = (v) => { const city = v.c === 'Mobile' ? '' : v.c === 'Unknown' ? ', VA' : ', ' + v.c + ' VA'; const base = v.n + ' Birthday Parties' + city; return [base + ' | ' + BRAND, base, v.n + ' Birthday Parties'].find((t) => t.length <= 68); };
 const priceText = (v) => (v.pr != null ? 'From ' + money(v.pr) + puText(v) : '');
@@ -215,6 +214,7 @@ function venuePage(v) {
   const foodRows = (foodText(v) ? '<dt>Food</dt><dd>' + esc(foodText(v)) + '</dd>' : '') + (cateringText(v) ? '<dt>Outside food</dt><dd>' + esc(cateringText(v)) + '</dd>' : '');
   let where = '';
   if (v.a) where += '<dt>Address</dt><dd>' + esc(v.a) + '</dd>';
+  else if (v.c === 'Mobile') where += '<dt>Location</dt><dd>Comes to you</dd>';
   if (v.p) where += '<dt>Phone</dt><dd><a href="tel:' + esc(v.p.replace(/[^0-9+]/g, '')) + '">' + esc(v.p) + '</a></dd>';
 
   const flag = v.fl ? '<p class="notice">Some details for this listing are unconfirmed. Please contact the venue directly before planning around it.</p>' : '';
@@ -227,14 +227,14 @@ function venuePage(v) {
   const priceSec = v.pr != null || promoText(v) ?
     '<section class="vsec"><h2>Price</h2>' + (v.pr != null ? '<p class="priceline-lg"><small>From</small> <b>' + money(v.pr) + '</b>' + (puText(v) ? ' <span>' + esc(puText(v).replace(/^ \u00b7 /, '').trim()) + '</span>' : '') + '</p>' : '') +
     (promoText(v) ? '<p class="promo"><strong>Offer.</strong> ' + esc(endStop(promoText(v))) + '</p>' : '') + '</section>\n' : '';
-  const sourceSec = v.w ? '<section class="vsec"><h2>Source</h2><p>Details come from <a href="' + esc(v.w) + '" target="_blank" rel="noopener nofollow">' + esc(host(v.w)) + '</a>.' + (v.ck && whenText(v.ck) ? ' Checked ' + whenText(v.ck) + '.' : '') + (v.ps ? ' Prices from ' + esc(v.ps) + '.' : '') + '</p></section>\n' : '';
+  const sourceSec = v.w ? '<section class="vsec"><h2>Source</h2><p>Details come from <a href="' + esc(v.w) + '" target="_blank" rel="noopener nofollow">' + esc(host(v.w)) + '</a>.</p></section>\n' : '';
   const body = bc.html + '\n<div class="vhero t' + tIdx(v.t) + '"><span class="card-type"><span class="dot"></span>' + esc(typeLabel(v.t)) + '</span>\n<div class="vhead"><h1>' + esc(v.n) + '</h1>' + favBtn(v.n) + '</div>\n' +
     '<div class="vloc"><span>' + esc(cityLine(v)) + '</span>' + recBadge(v) + (v.cl ? '<span class="badge claimed">Confirmed by venue</span>' : '') + '</div></div>\n' + flag +
     (v.st ? '<div class="statusbar ' + esc(v.st) + '"><strong>' + esc(statusText(v)) + '.</strong> ' + esc({ seasonal: 'Check the venue before planning a party.', booking: 'Contact the venue to book.', members: 'Only members can book here.', closed: 'This venue is closed.' }[v.st] || '') + '</div>\n' : '') +
     '<div class="vlayout"><div>\n' +
     (v.pn ? '<section class="vsec"><h2>What’s included</h2><p class="vlead">' + esc(endStop(v.pn)) + '</p></section>\n' : '') + statHtml + '\n' + priceSec +
     (foodRows ? '<section class="vsec"><h2>Food rules</h2><dl class="facts">' + foodRows + '</dl></section>\n' : '') + locBox(v) +
-    (v.a || v.p ? '<section class="vsec"><h2>Getting there</h2><dl class="facts">' + where + '</dl>' +
+    (v.a || v.p || v.c === 'Mobile' ? '<section class="vsec"><h2>' + (v.c === 'Mobile' ? 'Where' : 'Getting there') + '</h2><dl class="facts">' + where + '</dl>' +
       (v.a ? '<iframe class="vmap" title="Map showing ' + esc(v.n) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(v.a) + '&amp;output=embed"></iframe>' : '') + '</section>\n' : '') +
     sourceSec + goodToKnow + '\n</div>\n' + side + '</div>\n' +
     (sameCity.length ? '<h2>More venues in ' + esc(v.c) + '</h2>\n' + grid(sameCity) + '\n' : '') +
@@ -348,7 +348,6 @@ function infoPage(p, title, desc, inner) {
   const bc = crumbs([{ name: 'Home', url: '/' }, { name: title, url: p }]);
   write(p.replace(/^\/|\/$/g, '') + '/index.html', layout({ title: pick([title + ' | ' + BRAND, title], 68), desc, path: p, body: bc.html + '\n<div class="phero"><h1>' + esc(title) + '</h1></div>\n<div class="prose">' + inner + '</div>', jsonld: [bc.ld] }));
 }
-if (!ABOUT_WHO) console.warn('WARNING About page: ABOUT_WHO is empty. Lynn needs to write the "who runs this site" paragraph in scripts/build.js.');
 infoPage('/about/', 'About', 'How NoVA Party Venues gathers and checks kids’ birthday party venue details in Northern Virginia, and how recommendations are counted.',
   (ABOUT_WHO ? '<h2>Who runs this site</h2>\n<p>' + esc(ABOUT_WHO) + '</p>\n<!-- ABOUT_WHO is set in scripts/build.js -->' : '<!-- TODO(Lynn): add one short paragraph about who runs the site. Set ABOUT_WHO in scripts/build.js. -->') +
   '\n<h2>How venues are checked</h2>\n<p>Prices, ages, party sizes and food rules come from each venue’s own website or official parks page. We do not take details from other directories. When a detail is not published, the listing leaves it out instead of guessing. Venues that have a date on their page show when prices were published and when we last checked.</p>' +
@@ -357,7 +356,7 @@ infoPage('/about/', 'About', 'How NoVA Party Venues gathers and checks kids’ b
 infoPage('/contact/', 'Contact', 'Contact NoVA Party Venues to fix a listing, claim your venue or report a broken link.',
   '<p>Email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.</p>\n<ul>\n<li><strong>Wrong price, phone or hours?</strong> Tell us which venue and what is wrong.</li>\n<li><strong>You run a venue?</strong> <a href="' + esc(claimUrl()) + '">Claim or update your listing</a>, free.</li>\n<li><strong>Broken link?</strong> <a href="mailto:' + CONTACT + '?subject=' + encodeURIComponent('Broken link on NoVA Party Venues') + '">Report it</a> with the page address.</li>\n</ul>');
 infoPage('/privacy/', 'Privacy', 'What NoVA Party Venues stores on your device and which outside services load on the site.',
-  '<p>NoVA Party Venues has no accounts and does not sell data. This site runs no advertising or tracking scripts of its own.</p>\n<h2>Saved venues</h2>\n<p>The star button saves venues in your browser on this device only. We never see that list. Clearing your browser data removes it.</p>\n<h2>Outside services</h2>\n<p>Pages load fonts from Google Fonts. The map loads map tiles from OpenStreetMap and its code from a content network. Those services can see your IP address when they load. The site is hosted on Cloudflare, which keeps standard server logs.</p>\n<h2>Claim forms and email</h2>\n<p>If you claim a listing through the form, the details you enter go to us through Tally and are used only to review the claim. Email sent to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> is used only to reply.</p>');
+  '<p class="meta">Last updated: December 7, 2026</p>\n<p>NoVA Party Venues has no accounts and does not sell data. This site runs no advertising or tracking scripts of its own.</p>\n<h2>Saved venues</h2>\n<p>The star button saves venues in your browser on this device only. We never see that list. Clearing your browser data removes it.</p>\n<h2>Outside services</h2>\n<p>Pages load fonts from Google Fonts. The map loads map tiles from OpenStreetMap and its code from cdnjs, a free code library run by Cloudflare. Those services can see your IP address when they load. The site is hosted on Cloudflare, which keeps standard server logs.</p>\n<h2>Claim forms and email</h2>\n<p>If you claim a listing through the form, the details you enter go to us through Tally and are used only to review the claim. Email sent to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> is used only to reply.</p>');
 
 /* ---------- assets, sitemap, robots, 404 ---------- */
 write('assets/ui.js', fs.readFileSync(path.join(__dirname, 'ui.js'), 'utf8'));

@@ -8,6 +8,7 @@
 <style>
   body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #161a33; }
   button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 0; background: #d6333b; color: #fff; cursor: pointer; }
+  button.plain { background: transparent; color: #161a33; border: 1.5px solid #161a33; }
   button:disabled { opacity: .5; cursor: default; }
   progress { width: 100%; height: 14px; }
   textarea { width: 100%; height: 240px; font: 12px/1.4 ui-monospace, monospace; }
@@ -17,29 +18,53 @@
 </head>
 <body>
 <h1>Venue location finder</h1>
-<p>One-time internal tool. It looks up a map location for each venue address (about 2 minutes, one lookup per second) and produces the text for <code>coords.js</code>. Keep this tab open until it finishes.</p>
-<p><button id="go">Start</button></p>
+<p>Internal tool. It looks up a map location for every venue that does not have one yet in <code>coords.js</code>, one lookup every 1.5 seconds. Progress is saved in this browser, so you can close the tab and run it again to pick up where it stopped.</p>
+<p><button id="go">Start or resume</button> <button id="reset" type="button" class="plain">Clear saved progress</button></p>
 <progress id="bar" value="0" max="1" hidden></progress>
 <p id="status"></p>
 <div id="log" hidden></div>
 <div id="out" hidden>
   <h2>Result</h2>
-  <p>Copy everything in the box below and paste it into the chat.</p>
+  <p>This is the full merged list: the pins already on the site plus the new ones. Copy it into <code>coords.js</code>, or paste it into the chat.</p>
   <p><button id="copy">Copy result</button> <span id="copied"></span></p>
   <textarea id="txt" readonly></textarea>
-  <h2>Not found</h2>
+  <h2>Not found yet</h2>
   <p id="fails" class="fail"></p>
 </div>
 <script src="/data.js"></script>
+<script src="/coords.js"></script>
 <script>
 (function () {
-  var V = (window.VENUES || []).filter(function (v) { return v.a; });
+  var KEY = "nvpv-geo-v2";
   var $ = function (id) { return document.getElementById(id); };
-  var coords = {}, fails = [];
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  // Northern Virginia area: reject matches outside it.
+  var existing = window.COORDS || {};
+  var state = { found: {}, failed: {} };
+  try { state = JSON.parse(localStorage.getItem(KEY)) || state; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  // Only venues with an address and no pin yet. Mobile services have no address, so they are skipped.
+  var todo = (window.VENUES || []).filter(function (v) { return v.a && !existing[v.n] && !state.found[v.n]; });
+
   function plausible(lat, lng) { return lat > 38.5 && lat < 39.3 && lng > -77.9 && lng < -76.8; }
 
+  // Remove suite and unit details, write the state as VA.
+  function clean(a) {
+    return a
+      .replace(/,?\s*(?:Suite|Ste\.?|Unit|Space|Bldg\.?|Building)\s*#?\s*[\w-]+/gi, "")
+      .replace(/,?\s*#\s*[\w-]+/g, "")
+      .replace(/^(\d+)\s*-?\s*[A-Za-z]\b/, "$1")
+      .replace(/\b(Virginia|Va\.?)\b/g, "VA")
+      .replace(/\s{2,}/g, " ").replace(/\s+,/g, ",").trim();
+  }
+  // Street, city and ZIP only.
+  function short(v) {
+    var street = clean(v.a).split(",")[0].trim();
+    var zip = (v.a.match(/\b\d{5}\b/) || [""])[0];
+    return street + ", " + v.c + ", VA" + (zip ? " " + zip : "");
+  }
+
+  // One lookup. Returns [lat, lng], null when nothing matched, and throws on a network or server error.
   async function look(q) {
     var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-77.9,39.3,-76.8,38.5&q=" + encodeURIComponent(q);
     var r = await fetch(url, { headers: { "Accept": "application/json" } });
@@ -49,40 +74,54 @@
     var lat = parseFloat(j[0].lat), lng = parseFloat(j[0].lon);
     return plausible(lat, lng) ? [Math.round(lat * 1e5) / 1e5, Math.round(lng * 1e5) / 1e5] : null;
   }
+  // Waits 1.5 seconds before each request. On an error, waits 10 seconds and retries up to 3 times, then gives up on that address.
+  async function lookRetry(q) {
+    for (var t = 0; t < 4; t++) {
+      await sleep(1500);
+      try { return await look(q); }
+      catch (e) { if (t === 3) throw e; $("status").textContent = "Lookup error (" + e.message + "). Waiting 10 seconds, then trying again."; await sleep(10000); }
+    }
+  }
   async function find(v) {
-    var tries = [v.a, v.a.replace(/,?\s*(Suite|Ste|Unit|#)\s*[\w-]+/i, ""), v.n + ", " + v.c + ", VA", v.a.replace(/\s*\d{5}(-\d{4})?$/, "")];
-    var seen = {};
+    var tries = [clean(v.a), short(v), v.n + ", " + v.c + ", VA"], seen = {};
     for (var i = 0; i < tries.length; i++) {
       if (seen[tries[i]]) continue; seen[tries[i]] = 1;
-      var hit = await look(tries[i]);
-      await sleep(1100);
+      var hit = await lookRetry(tries[i]);
       if (hit) return hit;
     }
     return null;
   }
+  function show() {
+    var merged = {}, k;
+    for (k in existing) merged[k] = existing[k];
+    for (k in state.found) merged[k] = state.found[k];
+    $("txt").value = "// Map locations for each venue (latitude, longitude). Keyed by venue name.\nwindow.COORDS = " + JSON.stringify(merged, null, 1) + ";\n";
+    var f = Object.keys(state.failed);
+    $("fails").textContent = f.length ? f.join("; ") : "None.";
+    $("out").hidden = false;
+  }
+  $("reset").addEventListener("click", function () { if (confirm("Clear saved progress?")) { state = { found: {}, failed: {} }; save(); location.reload(); } });
   $("go").addEventListener("click", async function () {
-    $("go").disabled = true; $("bar").hidden = false; $("log").hidden = false; $("bar").max = V.length;
-    for (var i = 0; i < V.length; i++) {
-      var v = V[i];
-      $("status").textContent = "Looking up " + (i + 1) + " of " + V.length + ": " + v.n;
+    $("go").disabled = true; $("bar").hidden = false; $("log").hidden = false; $("bar").max = todo.length || 1;
+    for (var i = 0; i < todo.length; i++) {
+      var v = todo[i];
+      $("status").textContent = "Looking up " + (i + 1) + " of " + todo.length + ": " + v.n;
       try {
         var c = await find(v);
-        if (c) coords[v.n] = c; else fails.push(v.n + " (" + v.a + ")");
-      } catch (e) { fails.push(v.n + " (error: " + e.message + ")"); await sleep(3000); }
+        if (c) { state.found[v.n] = c; delete state.failed[v.n]; } else state.failed[v.n] = v.a;
+      } catch (e) { state.failed[v.n] = "error: " + e.message; }
+      save();
       $("bar").value = i + 1;
-      $("log").innerHTML += (coords[v.n] ? "" : '<div class="fail">') + (i + 1) + ". " + v.n + (coords[v.n] ? ": ok" : ": not found</div>") + (coords[v.n] ? "<br>" : "");
+      $("log").insertAdjacentHTML("beforeend", state.found[v.n] ? (i + 1) + ". " + v.n + ": ok<br>" : '<div class="fail">' + (i + 1) + ". " + v.n + ": not found</div>");
       $("log").scrollTop = 1e9;
     }
-    var lines = Object.keys(coords).map(function (k) { return "  " + JSON.stringify(k) + ": [" + coords[k][0] + ", " + coords[k][1] + "]"; });
-    $("txt").value = "// Map locations for each venue (latitude, longitude). Keyed by venue name.\nwindow.COORDS = {\n" + lines.join(",\n") + "\n};\n";
-    $("fails").textContent = fails.length ? fails.join("; ") : "None. Every venue was located.";
-    $("out").hidden = false;
-    $("status").textContent = "Done. " + Object.keys(coords).length + " of " + V.length + " located.";
+    show();
+    $("status").textContent = "Done. " + Object.keys(state.found).length + " new locations found, " + Object.keys(state.failed).length + " not found.";
+    $("go").disabled = false;
   });
-  $("copy").addEventListener("click", function () {
-    $("txt").select();
-    try { document.execCommand("copy"); $("copied").textContent = "Copied"; } catch (e) { $("copied").textContent = "Press Ctrl+C (or Cmd+C) to copy"; }
-  });
+  $("copy").addEventListener("click", function () { $("txt").select(); document.execCommand("copy"); $("copied").textContent = "Copied."; });
+  $("status").textContent = todo.length + " venues still need a location" + (Object.keys(state.found).length ? " (" + Object.keys(state.found).length + " found in earlier runs)." : ".");
+  if (Object.keys(state.found).length) show();
 })();
 </script>
 </body>

@@ -213,7 +213,9 @@
    "age": "5+",
    "m": 0,
    "pn": "Saturday parties run 1–3 p.m. with painting, wire sculpture, jewelry, polymer clay and needle felting.",
-   "fl": true
+   "fl": true,
+   "p": "703-269-0946",
+   "w": "https://arthouseseven.com"
   }
  },
  "Sandbox VR Tysons": {
@@ -222,12 +224,13 @@
    "n": "Sandbox VR Tysons",
    "t": "Indoor Play / Trampoline / Arcade",
    "c": "McLean",
-   "a": "1656 Silver Hill Dr, McLean, VA",
+   "a": "1656 Silver Hill Dr, McLean, VA 22102",
    "s": "Indoor",
    "age": "10+",
    "m": 0,
    "pn": "Team virtual reality experiences, best for tweens and teens. Contact them for pricing.",
-   "fl": true
+   "fl": true,
+   "p": "571-341-8118"
   }
  },
  "Clay Cafe Chantilly": {
@@ -257,6 +260,71 @@
    "age": "All ages",
    "m": 0,
    "pn": "Taekwondo school that lists birthday parties among its offerings. Call for details and pricing.",
+   "fl": true
+  }
+ },
+ "Kids First Swim School Manassas": {
+  "reason": "Unpublished Dec 7 2026 (Part 8): the official site lists eight locations and the only Virginia one is Midlothian. No Chantilly, Manassas or Springfield location. 856-751-5437 is the corporate line.",
+  "record": {
+   "n": "Kids First Swim School Manassas",
+   "grp": "Kids First Swim School",
+   "t": "Pool / Rec Center",
+   "c": "Manassas",
+   "a": "10298 Festival Ln, Manassas, VA 20109",
+   "p": "571-535-3200",
+   "w": "https://www.kidsfirstswim.com/manassas",
+   "s": "Indoor",
+   "mx": 25,
+   "f": "No",
+   "m": 0,
+   "pn": "A two-hour party for up to 25 children. Add-ons include a party mermaid, an extra hour and an extra lifeguard, which raises the limit to 40. Contact them for the base price."
+  }
+ },
+ "Kids First Swim School Chantilly": {
+  "reason": "Unpublished Dec 7 2026 (Part 8): the official site lists eight locations and the only Virginia one is Midlothian. No Chantilly, Manassas or Springfield location. 856-751-5437 is the corporate line.",
+  "record": {
+   "n": "Kids First Swim School Chantilly",
+   "grp": "Kids First Swim School",
+   "t": "Pool / Rec Center",
+   "c": "Chantilly",
+   "a": "13985 Metrotech Dr, Chantilly, VA 20151",
+   "p": "856-751-5437",
+   "w": "https://www.kidsfirstswim.com/",
+   "s": "Indoor",
+   "f": "No",
+   "k": "Yes",
+   "m": 0,
+   "pn": "A weekend two-hour party with one hour in a private pool and one hour in a private party room. Bring your own refreshments. Contact them for pricing."
+  }
+ },
+ "Bazooka Ball Sports": {
+  "reason": "Hidden Dec 7 2026 (Part 8): no official website found and the business looks closed. Restore only once confirmed open.",
+  "record": {
+   "n": "Bazooka Ball Sports",
+   "t": "Indoor Play / Trampoline / Arcade",
+   "c": "Ashburn",
+   "a": "44710 Cape Court, Unit 114, Ashburn, VA 20147",
+   "p": "703-662-6132",
+   "s": "Indoor",
+   "age": "6-16",
+   "m": 0,
+   "pn": "Aeroball trampoline games, a glow-in-the-dark Bazooka Ball arena and an arcade.",
+   "fl": true
+  }
+ },
+ "The Little Gym Gainesville": {
+  "reason": "Hidden Dec 7 2026 (Part 8): Gainesville is missing from The Little Gym official Virginia locations page (https://www.thelittlegym.com/location/united-states/virginia/). Restore only once confirmed open.",
+  "record": {
+   "n": "The Little Gym Gainesville",
+   "grp": "The Little Gym",
+   "t": "Active / Sports / Climbing / Ninja",
+   "c": "Gainesville",
+   "a": "7364 Atlas Walk Way, Gainesville, VA 20155",
+   "p": "703-753-9101",
+   "s": "Indoor",
+   "age": "1-12",
+   "m": 0,
+   "pn": "Offers kids birthday parties. Contact this location for details and pricing.",
    "fl": true
   }
  }
